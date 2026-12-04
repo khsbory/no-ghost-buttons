@@ -4,6 +4,16 @@ import path from 'node:path';
 
 const url = pathToFileURL(path.resolve('src/index.html')).href;
 
+test('09:30 slots: native radios are mutually exclusive', async ({ page }) => {
+  await page.goto(url);
+  const kim = page.getByRole('radio', { name: '09:30 with Dr. Kim' });
+  const park = page.getByRole('radio', { name: '09:30 with Dr. Park' });
+  await kim.check();
+  await park.check();
+  await expect(park).toBeChecked();
+  await expect(kim).not.toBeChecked();
+});
+
 test('09:30 slots: two distinguishable native choices in order', async ({ page }) => {
   await page.goto(url);
   const group = page.getByRole('group', { name: 'Appointment times at 09:30' });

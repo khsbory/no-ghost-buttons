@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "on-save-test",
+      "description": "After the agent saves a source or test file, run local tests and write kiro-logs/ghost-report.*. Report only: no auto-fix, no agent prompt.",
+      "trigger": "PostFileSave",
+      "matcher": "^(?!.*node_modules)(.*[\\\\/])?(src|template|apps|tests)[\\\\/].+\\.(html|css|js|mjs|cjs|ts|tsx|jsx|json)$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/ghost-report.mjs"
+      },
+      "timeout": 120
+    }
+  ]
+}

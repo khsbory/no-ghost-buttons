@@ -9,3 +9,8 @@ Thumbs.db
 # private planning/progress files
 board_v1/
 progress-*.json
+
+# generated transient report and raw private session logs (tracked trial evidence stays)
+kiro-logs/ghost-report.*
+kiro-logs/*.jsonl
+kiro-logs/*.stderr.log
