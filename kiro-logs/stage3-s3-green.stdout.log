@@ -1,0 +1,46 @@
+npm warn cli npm v12.0.2 does not support Node.js v25.0.0. This version of npm supports the following node versions: `^22.22.2 || ^24.15.0 || >=26.0.0`. You can find the latest version at https://nodejs.org/.
+npm notice run npx
+npm notice run playwright test tests/quiz.spec.js tests/quiz.properties.spec.js --reporter=list
+
+Running 34 tests using 2 workers
+
+(node:29744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 tests\quiz.properties.spec.js:22:3 ??quiz invariants (property-based) ??question data is well formed (23ms)
+  ok  3 tests\quiz.properties.spec.js:37:3 ??quiz invariants (property-based) ??score equals the number of correct answers and stays within [0, N] (341ms)
+  ok  4 tests\quiz.properties.spec.js:51:3 ??quiz invariants (property-based) ??all correct scores N, all wrong scores 0 (5ms)
+  ok  1 tests\quiz.spec.js:16:3 ??quiz: structure ??page conventions and reused template assets (942ms)
+  ok  5 tests\quiz.properties.spec.js:56:3 ??quiz invariants (property-based) ??sequence: index advances by exactly one per answered question; no skipping (1.7s)
+  ok  6 tests\quiz.spec.js:30:3 ??quiz: structure ??has at least three questions and shows exactly one at a time (618ms)
+  ok  7 tests\quiz.properties.spec.js:75:3 ??quiz invariants (property-based) ??answering twice or after the end changes nothing (297ms)
+  ok  9 tests\quiz.properties.spec.js:88:3 ??quiz invariants (property-based) ??invalid choices are ignored (76ms)
+  ok  8 tests\quiz.spec.js:39:3 ??quiz: structure ??role/name/order snapshot of the first question (459ms)
+  ok 10 tests\quiz.properties.spec.js:97:3 ??quiz invariants (property-based) ??progress is monotonic, bounded and ends at N (488ms)
+  ok 12 tests\quiz.properties.spec.js:111:3 ??quiz invariants (property-based) ??progress label names the current question while playing (6ms)
+  ok 11 tests\quiz.spec.js:55:3 ??quiz: structure ??progressbar is named, has value and max, and updates (643ms)
+  ok 13 tests\quiz.properties.spec.js:120:3 ??quiz invariants (property-based) ??hints never change the score or the sequence (206ms)
+  ok 15 tests\quiz.properties.spec.js:132:3 ??quiz invariants (property-based) ??rating message exists for every possible score (62ms)
+  ok 14 tests\quiz.spec.js:68:3 ??quiz: structure ??native controls only: no role or aria-label overrides (436ms)
+  ok 16 tests\quiz.spec.js:74:3 ??quiz: structure ??the status region exists before it is used and is empty (434ms)
+  ok 17 tests\quiz.spec.js:83:3 ??quiz: hint ??hint button toggles aria-expanded and the controlled text (566ms)
+  ok 18 tests\quiz.spec.js:100:3 ??quiz: hint ??hint works from the keyboard and keeps focus on the button (452ms)
+  ok 19 tests\quiz.spec.js:112:3 ??quiz: hint ??hint does not change the answer or the score (606ms)
+  ok 20 tests\quiz.spec.js:124:3 ??quiz: answering and feedback ??checking without a choice shows a linked error and does not advance (477ms)
+  ok 21 tests\quiz.spec.js:138:3 ??quiz: answering and feedback ??correct answer: immediate status, disabled choices, same button becomes Next (500ms)
+  ok 22 tests\quiz.spec.js:155:3 ??quiz: answering and feedback ??wrong answer: status names the correct answer; your choice is marked in text (445ms)
+  ok 23 tests\quiz.spec.js:165:3 ??quiz: answering and feedback ??next question: heading takes focus, status and hint reset, no going back (595ms)
+  ok 24 tests\quiz.spec.js:182:3 ??quiz: answering and feedback ??last question button says See results (882ms)
+  ok 25 tests\quiz.spec.js:202:3 ??quiz: results and replay ??final score, focus on Results heading, progress complete (951ms)
+  ok 26 tests\quiz.spec.js:217:3 ??quiz: results and replay ??perfect score and zero score (1.5s)
+  ok 27 tests\quiz.spec.js:226:3 ??quiz: results and replay ??play again resets progress, score and focus (1.6s)
+  ok 28 tests\quiz.spec.js:237:3 ??quiz: results and replay ??keyboard-only run through the whole quiz (736ms)
+  ok 29 tests\quiz.spec.js:257:3 ??quiz: results and replay ??UI score equals the model score for random answer sequences (property) (3.9s)
+  ok 30 tests\quiz.spec.js:271:3 ??quiz: brand, keyboard, privacy, X-ray ??No Ghost Buttons: all buttons opaque in every state (968ms)
+  ok 31 tests\quiz.spec.js:288:3 ??quiz: brand, keyboard, privacy, X-ray ??tab order equals DOM order and does not trap (650ms)
+  ok 32 tests\quiz.spec.js:296:3 ??quiz: brand, keyboard, privacy, X-ray ??no network except static GETs, no storage (454ms)
+  ok 33 tests\quiz.spec.js:305:3 ??quiz: brand, keyboard, privacy, X-ray ??X-ray shows name, role and state for radio, hint button and progressbar (458ms)
+  ok 34 tests\quiz.spec.js:330:3 ??quiz: axe ??question, hint open, error, feedback and results states have no violations (3.7s)
+
+  34 passed (25.5s)

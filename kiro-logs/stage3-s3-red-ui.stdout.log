@@ -1,0 +1,654 @@
+npm warn cli npm v12.0.2 does not support Node.js v25.0.0. This version of npm supports the following node versions: `^22.22.2 || ^24.15.0 || >=26.0.0`. You can find the latest version at https://nodejs.org/.
+npm notice run npx
+npm notice run playwright test tests/quiz.spec.js --reporter=list --max-failures=0 --timeout=6000
+
+Running 24 tests using 1 worker
+
+(node:66208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 tests\quiz.spec.js:16:3 ??quiz: structure ??page conventions and reused template assets (5.3s)
+(node:71196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 tests\quiz.spec.js:30:3 ??quiz: structure ??has at least three questions and shows exactly one at a time (5.4s)
+(node:70820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 tests\quiz.spec.js:39:3 ??quiz: structure ??role/name/order snapshot of the first question (5.4s)
+(node:46976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   4 tests\quiz.spec.js:54:3 ??quiz: structure ??progressbar is named, has value and max, and updates (5.3s)
+(node:59924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 tests\quiz.spec.js:67:3 ??quiz: structure ??native controls only: no role or aria-label overrides (527ms)
+  x   6 tests\quiz.spec.js:73:3 ??quiz: structure ??the status region exists before it is used and is empty (5.4s)
+(node:19724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   7 tests\quiz.spec.js:82:3 ??quiz: hint ??hint button toggles aria-expanded and the controlled text (5.4s)
+(node:19856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   8 tests\quiz.spec.js:99:3 ??quiz: hint ??hint works from the keyboard and keeps focus on the button (6.0s)
+(node:47420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 tests\quiz.spec.js:111:3 ??quiz: hint ??hint does not change the answer or the score (6.0s)
+(node:47592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 tests\quiz.spec.js:123:3 ??quiz: answering and feedback ??checking without a choice shows a linked error and does not advance (6.0s)
+(node:65864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  11 tests\quiz.spec.js:137:3 ??quiz: answering and feedback ??correct answer: immediate status, disabled choices, same button becomes Next (6.0s)
+(node:55680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  12 tests\quiz.spec.js:154:3 ??quiz: answering and feedback ??wrong answer: status names the correct answer; your choice is marked in text (6.1s)
+(node:71628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 tests\quiz.spec.js:164:3 ??quiz: answering and feedback ??next question: heading takes focus, status and hint reset, no going back (6.1s)
+(node:39788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  14 tests\quiz.spec.js:181:3 ??quiz: answering and feedback ??last question button says See results (6.0s)
+(node:52124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  15 tests\quiz.spec.js:201:3 ??quiz: results and replay ??final score, focus on Results heading, progress complete (6.0s)
+(node:36728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  16 tests\quiz.spec.js:216:3 ??quiz: results and replay ??perfect score and zero score (6.0s)
+(node:65484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  17 tests\quiz.spec.js:225:3 ??quiz: results and replay ??play again resets progress, score and focus (6.0s)
+(node:68912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  18 tests\quiz.spec.js:236:3 ??quiz: results and replay ??keyboard-only run through the whole quiz (6.0s)
+(node:44168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  19 tests\quiz.spec.js:255:3 ??quiz: results and replay ??UI score equals the model score for random answer sequences (property) (6.0s)
+(node:69268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  20 tests\quiz.spec.js:269:3 ??quiz: brand, keyboard, privacy, X-ray ??No Ghost Buttons: all buttons opaque in every state (718ms)
+(node:71200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  21 tests\quiz.spec.js:286:3 ??quiz: brand, keyboard, privacy, X-ray ??tab order equals DOM order and does not trap (6.0s)
+(node:69372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  22 tests\quiz.spec.js:294:3 ??quiz: brand, keyboard, privacy, X-ray ??no network except static GETs, no storage (6.0s)
+(node:71824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  23 tests\quiz.spec.js:303:3 ??quiz: brand, keyboard, privacy, X-ray ??X-ray shows name, role and state for radio, hint button and progressbar (6.0s)
+(node:70256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  24 tests\quiz.spec.js:328:3 ??quiz: axe ??question, hint open, error, feedback and results states have no violations (1.6s)
+
+
+  1) tests\quiz.spec.js:16:3 ??quiz: structure ??page conventions and reused template assets ???????
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('html')
+    Expected: "en"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('html') with timeout 5000ms
+      - waiting for locator('html')
+        13 횞 locator resolved to <html>??/html>
+           - unexpected value "null"
+
+
+      18 |     page.on('response', (r) => loaded.push([new URL(r.url()).pathname, r.status()]));
+      19 |     await page.goto(QUIZ);
+    > 20 |     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+         |                                        ^
+      21 |     await expect(page).toHaveTitle(/Haunted Quiz/);
+      22 |     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Haunted Quiz');
+      23 |     for (const r of ['banner', 'navigation', 'main', 'contentinfo']) await expect(page.getByRole(r)).toHaveCount(1);
+        at <repo>\tests\quiz.spec.js:20:40
+
+    Error Context: test-results\quiz-quiz-structure-page-c-8665c--and-reused-template-assets\error-context.md
+
+  2) tests\quiz.spec.js:30:3 ??quiz: structure ??has at least three questions and shows exactly one at a time 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Question 1 of 4', level: 2 })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Question 1 of 4', level: 2 }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Question 1 of 4', level: 2 })
+
+
+      31 |     expect(N).toBeGreaterThanOrEqual(3);
+      32 |     await page.goto(QUIZ);
+    > 33 |     await expect(page.getByRole('heading', { level: 2, name: `Question 1 of ${N}` })).toBeVisible();
+         |                                                                                       ^
+      34 |     await expect(page.getByRole('group')).toHaveCount(1);
+      35 |     await expect(page.getByRole('radio')).toHaveCount(4);
+      36 |     await expect(page.getByRole('group', { name: QUESTIONS[0].text })).toBeVisible();
+        at <repo>\tests\quiz.spec.js:33:87
+
+    Error Context: test-results\quiz-quiz-structure-has-at-56f67-shows-exactly-one-at-a-time\error-context.md
+
+  3) tests\quiz.spec.js:39:3 ??quiz: structure ??role/name/order snapshot of the first question ????
+
+    Error: expect(locator).toMatchAriaSnapshot(expected) failed
+
+    Locator: locator('#view-question')
+    Expected: "- heading \"Question 1 of 4\" [level=2]
+    - group \"In classic folklore, which creature is said to be repelled by garlic?\":
+      - radio \"A vampire\"
+      - radio \"A scarecrow\"
+      - radio \"A mummy\"
+      - radio \"A pumpkin sprite\"
+    - button \"Hint\" [expanded=false]
+    - button \"Check answer\""
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toMatchAriaSnapshot" locator('#view-question') with timeout 5000ms
+      - waiting for locator('#view-question')
+
+
+      40 |     await page.goto(QUIZ);
+      41 |     const q = QUESTIONS[0];
+    > 42 |     await expect(page.locator('#view-question')).toMatchAriaSnapshot(`
+         |                                                  ^
+      43 |       - heading "Question 1 of ${N}" [level=2]
+      44 |       - group "${q.text}":
+      45 |         - radio "${q.choices[0]}"
+        at <repo>\tests\quiz.spec.js:42:50
+
+    Error Context: test-results\quiz-quiz-structure-role-n-699f8-pshot-of-the-first-question\error-context.md
+
+  4) tests\quiz.spec.js:54:3 ??quiz: structure ??progressbar is named, has value and max, and updates 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('progressbar', { name: 'Quiz progress: question 1 of 4' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('progressbar', { name: 'Quiz progress: question 1 of 4' }) with timeout 5000ms
+      - waiting for getByRole('progressbar', { name: 'Quiz progress: question 1 of 4' })
+
+
+      55 |     await page.goto(QUIZ);
+      56 |     const bar = page.getByRole('progressbar', { name: `Quiz progress: question 1 of ${N}` });
+    > 57 |     await expect(bar).toBeVisible();
+         |                       ^
+      58 |     await expect(bar).toHaveAttribute('max', String(N));
+      59 |     await expect(bar).toHaveAttribute('value', '0');
+      60 |     await check(page, 0);
+        at <repo>\tests\quiz.spec.js:57:23
+
+    Error Context: test-results\quiz-quiz-structure-progre-e04aa-s-value-and-max-and-updates\error-context.md
+
+  5) tests\quiz.spec.js:73:3 ??quiz: structure ??the status region exists before it is used and is empty 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        14 횞 locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      74 |     await page.goto(QUIZ);
+      75 |     const status = page.getByRole('status');
+    > 76 |     await expect(status).toHaveCount(1);
+         |                          ^
+      77 |     await expect(status).toHaveText('');
+      78 |   });
+      79 | });
+        at <repo>\tests\quiz.spec.js:76:26
+
+    Error Context: test-results\quiz-quiz-structure-the-st-abb0a-ore-it-is-used-and-is-empty\error-context.md
+
+  6) tests\quiz.spec.js:82:3 ??quiz: hint ??hint button toggles aria-expanded and the controlled text 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('button', { name: 'Hint' })
+    Expected: "false"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('button', { name: 'Hint' }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Hint' })
+
+
+      83 |     await page.goto(QUIZ);
+      84 |     const hint = page.getByRole('button', { name: 'Hint' });
+    > 85 |     await expect(hint).toHaveAttribute('aria-expanded', 'false');
+         |                        ^
+      86 |     const controls = await hint.getAttribute('aria-controls');
+      87 |     const panel = page.locator(`#${controls}`);
+      88 |     await expect(panel).toBeHidden();
+        at <repo>\tests\quiz.spec.js:85:24
+
+    Error Context: test-results\quiz-quiz-hint-hint-button-08f57-ded-and-the-controlled-text\error-context.md
+
+  7) tests\quiz.spec.js:99:3 ??quiz: hint ??hint works from the keyboard and keeps focus on the button 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.focus: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Hint' })
+
+
+      100 |     await page.goto(QUIZ);
+      101 |     const hint = page.getByRole('button', { name: 'Hint' });
+    > 102 |     await hint.focus();
+          |                ^
+      103 |     await page.keyboard.press('Enter');
+      104 |     await expect(hint).toHaveAttribute('aria-expanded', 'true');
+      105 |     await expect(hint).toBeFocused();
+        at <repo>\tests\quiz.spec.js:102:16
+
+    Error Context: test-results\quiz-quiz-hint-hint-works--7ea88-d-keeps-focus-on-the-button\error-context.md
+
+  8) tests\quiz.spec.js:111:3 ??quiz: hint ??hint does not change the answer or the score ??????????
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.check: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="choice"]').first()
+
+
+      112 |     await page.goto(QUIZ);
+      113 |     const q = QUESTIONS[0];
+    > 114 |     await choice(page, q.correct).check();
+          |                                   ^
+      115 |     await page.getByRole('button', { name: 'Hint' }).click();
+      116 |     await expect(choice(page, q.correct)).toBeChecked();
+      117 |     await page.getByRole('button', { name: 'Check answer' }).click();
+        at <repo>\tests\quiz.spec.js:114:35
+
+    Error Context: test-results\quiz-quiz-hint-hint-does-not-change-the-answer-or-the-score\error-context.md
+
+  9) tests\quiz.spec.js:123:3 ??quiz: answering and feedback ??checking without a choice shows a linked error and does not advance 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.click: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Check answer' })
+
+
+      123 |   test('checking without a choice shows a linked error and does not advance', async ({ page }) => {
+      124 |     await page.goto(QUIZ);
+    > 125 |     await page.getByRole('button', { name: 'Check answer' }).click();
+          |                                                              ^
+      126 |     const first = choice(page, 0);
+      127 |     await expect(first).toBeFocused();
+      128 |     await expect(first).toHaveAttribute('aria-invalid', 'true');
+        at <repo>\tests\quiz.spec.js:125:62
+
+    Error Context: test-results\quiz-quiz-answering-and-fe-92afa--error-and-does-not-advance\error-context.md
+
+  10) tests\quiz.spec.js:137:3 ??quiz: answering and feedback ??correct answer: immediate status, disabled choices, same button becomes Next 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.check: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="choice"]').first()
+
+
+      138 |     await page.goto(QUIZ);
+      139 |     const q = QUESTIONS[0];
+    > 140 |     await choice(page, q.correct).check();
+          |                                   ^
+      141 |     const button = page.getByRole('button', { name: 'Check answer' });
+      142 |     await button.focus();
+      143 |     await page.keyboard.press('Enter');
+        at <repo>\tests\quiz.spec.js:140:35
+
+    Error Context: test-results\quiz-quiz-answering-and-fe-03467-es-same-button-becomes-Next\error-context.md
+
+  11) tests\quiz.spec.js:154:3 ??quiz: answering and feedback ??wrong answer: status names the correct answer; your choice is marked in text 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.check: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="choice"]').nth(1)
+
+
+       9 | /** Answer the current question with choice index `i` and press the single action button. */
+      10 | async function check(page, i) {
+    > 11 |   await choice(page, i).check();
+         |                         ^
+      12 |   await page.getByRole('button', { name: 'Check answer' }).click();
+      13 | }
+      14 |
+        at check (<repo>\tests\quiz.spec.js:11:25)
+        at <repo>\tests\quiz.spec.js:158:11
+
+    Error Context: test-results\quiz-quiz-answering-and-fe-bcf16-ur-choice-is-marked-in-text\error-context.md
+
+  12) tests\quiz.spec.js:164:3 ??quiz: answering and feedback ??next question: heading takes focus, status and hint reset, no going back 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.click: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Hint' })
+
+
+      164 |   test('next question: heading takes focus, status and hint reset, no going back', async ({ page }) => {
+      165 |     await page.goto(QUIZ);
+    > 166 |     await page.getByRole('button', { name: 'Hint' }).click();
+          |                                                      ^
+      167 |     await check(page, 0);
+      168 |     await page.getByRole('button', { name: 'Next question' }).click();
+      169 |     const h = page.getByRole('heading', { level: 2, name: `Question 2 of ${N}` });
+        at <repo>\tests\quiz.spec.js:166:54
+
+    Error Context: test-results\quiz-quiz-answering-and-fe-966b5-nd-hint-reset-no-going-back\error-context.md
+
+  13) tests\quiz.spec.js:181:3 ??quiz: answering and feedback ??last question button says See results 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.check: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="choice"]').first()
+
+
+       9 | /** Answer the current question with choice index `i` and press the single action button. */
+      10 | async function check(page, i) {
+    > 11 |   await choice(page, i).check();
+         |                         ^
+      12 |   await page.getByRole('button', { name: 'Check answer' }).click();
+      13 | }
+      14 |
+        at check (<repo>\tests\quiz.spec.js:11:25)
+        at <repo>\tests\quiz.spec.js:184:13
+
+    Error Context: test-results\quiz-quiz-answering-and-fe-04e20-ion-button-says-See-results\error-context.md
+
+  14) tests\quiz.spec.js:201:3 ??quiz: results and replay ??final score, focus on Results heading, progress complete 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.check: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="choice"]').first()
+
+
+       9 | /** Answer the current question with choice index `i` and press the single action button. */
+      10 | async function check(page, i) {
+    > 11 |   await choice(page, i).check();
+         |                         ^
+      12 |   await page.getByRole('button', { name: 'Check answer' }).click();
+      13 | }
+      14 |
+        at check (<repo>\tests\quiz.spec.js:11:25)
+        at playAll (<repo>\tests\quiz.spec.js:196:13)
+        at <repo>\tests\quiz.spec.js:205:11
+
+    Error Context: test-results\quiz-quiz-results-and-repl-a2ca9-s-heading-progress-complete\error-context.md
+
+  15) tests\quiz.spec.js:216:3 ??quiz: results and replay ??perfect score and zero score ???????????
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.check: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="choice"]').first()
+
+
+       9 | /** Answer the current question with choice index `i` and press the single action button. */
+      10 | async function check(page, i) {
+    > 11 |   await choice(page, i).check();
+         |                         ^
+      12 |   await page.getByRole('button', { name: 'Check answer' }).click();
+      13 | }
+      14 |
+        at check (<repo>\tests\quiz.spec.js:11:25)
+        at playAll (<repo>\tests\quiz.spec.js:196:13)
+        at <repo>\tests\quiz.spec.js:218:11
+
+    Error Context: test-results\quiz-quiz-results-and-replay-perfect-score-and-zero-score\error-context.md
+
+  16) tests\quiz.spec.js:225:3 ??quiz: results and replay ??play again resets progress, score and focus 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.check: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="choice"]').first()
+
+
+       9 | /** Answer the current question with choice index `i` and press the single action button. */
+      10 | async function check(page, i) {
+    > 11 |   await choice(page, i).check();
+         |                         ^
+      12 |   await page.getByRole('button', { name: 'Check answer' }).click();
+      13 | }
+      14 |
+        at check (<repo>\tests\quiz.spec.js:11:25)
+        at playAll (<repo>\tests\quiz.spec.js:196:13)
+        at <repo>\tests\quiz.spec.js:227:11
+
+    Error Context: test-results\quiz-quiz-results-and-repl-02ecb-ts-progress-score-and-focus\error-context.md
+
+  17) tests\quiz.spec.js:236:3 ??quiz: results and replay ??keyboard-only run through the whole quiz 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.focus: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for getByRole('radio').first()
+
+
+      236 |   test('keyboard-only run through the whole quiz', async ({ page }) => {
+      237 |     await page.goto(QUIZ);
+    > 238 |     await page.getByRole('radio').first().focus();
+          |                                           ^
+      239 |     for (let i = 0; i < N; i += 1) {
+      240 |       const q = QUESTIONS[i];
+      241 |       await page.locator('input[name="choice"]').first().focus();
+        at <repo>\tests\quiz.spec.js:238:43
+
+    Error Context: test-results\quiz-quiz-results-and-repl-2d426--run-through-the-whole-quiz\error-context.md
+
+  18) tests\quiz.spec.js:255:3 ??quiz: results and replay ??UI score equals the model score for random answer sequences (property) 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: Property failed after 1 tests
+    { seed: 1550860699, path: "0:0:0", endOnFailure: true }
+    Counterexample: [[0,0,0,0]]
+    Shrunk 2 time(s)
+
+    Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+        at buildError (<repo>\node_modules\fast-check\lib\fast-check.js:2497:16)
+        at asyncThrowIfFailed (<repo>\node_modules\fast-check\lib\fast-check.js:2509:8)
+    [cause]: Error: page.goto: Target page, context or browser has been closed
+        at <repo>\tests\quiz.spec.js:258:20
+        at AsyncProperty.predicate (<repo>\node_modules\fast-check\lib\fast-check.js:1307:104)
+        at AsyncProperty.run (<repo>\node_modules\fast-check\lib\fast-check.js:1241:30)
+        at asyncPropertyExecution (<repo>\node_modules\fast-check\lib\fast-check.js:2604:29)
+        at asyncRunIt (<repo>\node_modules\fast-check\lib\fast-check.js:2597:15)
+        at <repo>\tests\quiz.spec.js:256:5
+
+    Error Context: test-results\quiz-quiz-results-and-repl-5a2b7--answer-sequences-property-\error-context.md
+
+  19) tests\quiz.spec.js:269:3 ??quiz: brand, keyboard, privacy, X-ray ??No Ghost Buttons: all buttons opaque in every state 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      271 |     const verify = async () => {
+      272 |       const bs = await buttonBackgrounds(page);
+    > 273 |       expect(bs.length).toBeGreaterThan(0);
+          |                         ^
+      274 |       for (const b of bs) expect(isOpaque(b.bg), `${b.text}: ${b.bg}`).toBe(true);
+      275 |     };
+      276 |     await verify();
+        at verify (<repo>\tests\quiz.spec.js:273:25)
+        at <repo>\tests\quiz.spec.js:276:5
+
+    Error Context: test-results\quiz-quiz-brand-keyboard-p-bd2a4-ttons-opaque-in-every-state\error-context.md
+
+  20) tests\quiz.spec.js:286:3 ??quiz: brand, keyboard, privacy, X-ray ??tab order equals DOM order and does not trap 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.check: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="choice"]').first()
+
+
+      287 |     await page.goto(QUIZ);
+      288 |     expect(await tabOrder(page)).toEqual(await tabbableIds(page));
+    > 289 |     await choice(page, 0).check();
+          |                           ^
+      290 |     await page.getByRole('button', { name: 'Check answer' }).click();
+      291 |     expect(await tabOrder(page)).toEqual(await tabbableIds(page));
+      292 |   });
+        at <repo>\tests\quiz.spec.js:289:27
+
+    Error Context: test-results\quiz-quiz-brand-keyboard-p-e2717-DOM-order-and-does-not-trap\error-context.md
+
+  21) tests\quiz.spec.js:294:3 ??quiz: brand, keyboard, privacy, X-ray ??no network except static GETs, no storage 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.check: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="choice"]').first()
+
+
+       9 | /** Answer the current question with choice index `i` and press the single action button. */
+      10 | async function check(page, i) {
+    > 11 |   await choice(page, i).check();
+         |                         ^
+      12 |   await page.getByRole('button', { name: 'Check answer' }).click();
+      13 | }
+      14 |
+        at check (<repo>\tests\quiz.spec.js:11:25)
+        at <repo>\tests\quiz.spec.js:298:11
+
+    Error Context: test-results\quiz-quiz-brand-keyboard-p-72f4f-cept-static-GETs-no-storage\error-context.md
+
+  22) tests\quiz.spec.js:303:3 ??quiz: brand, keyboard, privacy, X-ray ??X-ray shows name, role and state for radio, hint button and progressbar 
+
+    Test timeout of 6000ms exceeded.
+
+    Error: locator.focus: Test timeout of 6000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="choice"]').nth(1)
+
+
+      306 |     const role = page.locator('[data-xray-role]');
+      307 |     const state = page.locator('[data-xray-state]');
+    > 308 |     await choice(page, 1).focus();
+          |                           ^
+      309 |     await expect(name).toHaveText(QUESTIONS[0].choices[1]);
+      310 |     await expect(role).toHaveText('radio');
+      311 |     await expect(state).toHaveText('not checked');
+        at <repo>\tests\quiz.spec.js:308:27
+
+    Error Context: test-results\quiz-quiz-brand-keyboard-p-02cd9-hint-button-and-progressbar\error-context.md
+
+  23) tests\quiz.spec.js:328:3 ??quiz: axe ??question, hint open, error, feedback and results states have no violations 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 37
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "document-title",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       "html",
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "html-has-lang",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       "html",
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "landmark-one-main",
+    +     "impact": "moderate",
+    +     "nodes": Array [
+    +       "html",
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "page-has-heading-one",
+    +     "impact": "moderate",
+    +     "nodes": Array [
+    +       "html",
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "region",
+    +     "impact": "moderate",
+    +     "nodes": Array [
+    +       "pre",
+    +     ],
+    +   },
+    + ]
+
+       at helpers.js:21
+
+      19 |
+      20 | export async function expectAxeClean(page) {
+    > 21 |   expect(await axeViolations(page)).toEqual([]);
+         |                                     ^
+      22 | }
+      23 |
+      24 | const DESCRIBE = `
+        at expectAxeClean (<repo>\tests\helpers.js:21:37)
+        at <repo>\tests\quiz.spec.js:330:5
+
+    Error Context: test-results\quiz-quiz-axe-question-hin-b3896-s-states-have-no-violations\error-context.md
+
+  23 failed
+    tests\quiz.spec.js:16:3 ??quiz: structure ??page conventions and reused template assets ????????
+    tests\quiz.spec.js:30:3 ??quiz: structure ??has at least three questions and shows exactly one at a time 
+    tests\quiz.spec.js:39:3 ??quiz: structure ??role/name/order snapshot of the first question ?????
+    tests\quiz.spec.js:54:3 ??quiz: structure ??progressbar is named, has value and max, and updates 
+    tests\quiz.spec.js:73:3 ??quiz: structure ??the status region exists before it is used and is empty 
+    tests\quiz.spec.js:82:3 ??quiz: hint ??hint button toggles aria-expanded and the controlled text 
+    tests\quiz.spec.js:99:3 ??quiz: hint ??hint works from the keyboard and keeps focus on the button 
+    tests\quiz.spec.js:111:3 ??quiz: hint ??hint does not change the answer or the score ???????????
+    tests\quiz.spec.js:123:3 ??quiz: answering and feedback ??checking without a choice shows a linked error and does not advance 
+    tests\quiz.spec.js:137:3 ??quiz: answering and feedback ??correct answer: immediate status, disabled choices, same button becomes Next 
+    tests\quiz.spec.js:154:3 ??quiz: answering and feedback ??wrong answer: status names the correct answer; your choice is marked in text 
+    tests\quiz.spec.js:164:3 ??quiz: answering and feedback ??next question: heading takes focus, status and hint reset, no going back 
+    tests\quiz.spec.js:181:3 ??quiz: answering and feedback ??last question button says See results 
+    tests\quiz.spec.js:201:3 ??quiz: results and replay ??final score, focus on Results heading, progress complete 
+    tests\quiz.spec.js:216:3 ??quiz: results and replay ??perfect score and zero score ?????????????
+    tests\quiz.spec.js:225:3 ??quiz: results and replay ??play again resets progress, score and focus 
+    tests\quiz.spec.js:236:3 ??quiz: results and replay ??keyboard-only run through the whole quiz ?
+    tests\quiz.spec.js:255:3 ??quiz: results and replay ??UI score equals the model score for random answer sequences (property) 
+    tests\quiz.spec.js:269:3 ??quiz: brand, keyboard, privacy, X-ray ??No Ghost Buttons: all buttons opaque in every state 
+    tests\quiz.spec.js:286:3 ??quiz: brand, keyboard, privacy, X-ray ??tab order equals DOM order and does not trap 
+    tests\quiz.spec.js:294:3 ??quiz: brand, keyboard, privacy, X-ray ??no network except static GETs, no storage 
+    tests\quiz.spec.js:303:3 ??quiz: brand, keyboard, privacy, X-ray ??X-ray shows name, role and state for radio, hint button and progressbar 
+    tests\quiz.spec.js:328:3 ??quiz: axe ??question, hint open, error, feedback and results states have no violations 
+  1 passed (2.7m)

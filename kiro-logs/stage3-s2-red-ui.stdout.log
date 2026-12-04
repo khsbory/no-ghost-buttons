@@ -1,0 +1,673 @@
+npm warn cli npm v12.0.2 does not support Node.js v25.0.0. This version of npm supports the following node versions: `^22.22.2 || ^24.15.0 || >=26.0.0`. You can find the latest version at https://nodejs.org/.
+npm notice run npx
+npm notice run playwright test tests/clinic.spec.js --reporter=list --max-failures=0
+
+Running 27 tests using 1 worker
+
+(node:65296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 tests\clinic.spec.js:14:3 ??clinic: structure and names (default mode) ??page conventions and reused template assets (5.3s)
+(node:70200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 tests\clinic.spec.js:28:3 ??clinic: structure and names (default mode) ??role/name/order snapshot of the form (5.4s)
+(node:68720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 tests\clinic.spec.js:40:3 ??clinic: structure and names (default mode) ??exactly two radios at 09:30 with unique names, Kim then Park (5.4s)
+(node:58960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 tests\clinic.spec.js:53:3 ??clinic: structure and names (default mode) ??no ARIA overrides that mask names, no redundant roles (448ms)
+  x   5 tests\clinic.spec.js:61:3 ??clinic: structure and names (default mode) ??form is not a real submission (20.0s)
+(node:67528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 tests\clinic.spec.js:68:3 ??clinic: structure and names (default mode) ??No Ghost Buttons: all buttons opaque in every view (493ms)
+(node:53704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 tests\clinic.spec.js:83:3 ??clinic: structure and names (default mode) ??tab order equals DOM order and does not trap (505ms)
+  x   8 tests\clinic.spec.js:91:3 ??clinic: validation and error feedback ??empty submit: summary gets focus, fields are linked to their errors (20.1s)
+(node:72504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 tests\clinic.spec.js:118:3 ??clinic: validation and error feedback ??error links move focus to their fields (20.1s)
+(node:41224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 tests\clinic.spec.js:128:3 ??clinic: validation and error feedback ??fixing one field removes only its error state (20.1s)
+(node:39784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  11 tests\clinic.spec.js:139:3 ??clinic: validation and error feedback ??a single error is reported in the singular and invalid email text is specific (20.1s)
+(node:71296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  12 tests\clinic.spec.js:152:3 ??clinic: validation and error feedback ??errors clear on a successful retry (20.0s)
+(node:22624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 tests\clinic.spec.js:165:3 ??clinic: review, edit and confirmation ??keyboard-only path from first field to confirmation (5.7s)
+(node:68068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  14 tests\clinic.spec.js:205:3 ??clinic: review, edit and confirmation ??edit buttons return to the field with values kept and the choice editable (20.0s)
+(node:65456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  15 tests\clinic.spec.js:229:3 ??clinic: review, edit and confirmation ??user text is shown as text, never as markup (20.0s)
+(node:576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  16 tests\clinic.spec.js:239:3 ??clinic: review, edit and confirmation ??confirmation, then start over gives an empty form (20.0s)
+(node:72036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  17 tests\clinic.spec.js:252:3 ??clinic: review, edit and confirmation ??no real submission: only static GETs, no storage (20.0s)
+(node:55132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  18 tests\clinic.spec.js:268:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??default mode is labeled as the fixed accessible design (5.3s)
+(node:55496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  19 tests\clinic.spec.js:274:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??on: both same-time radios share one name; labeled intentional, not a baseline (20.0s)
+(node:57708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  20 tests\clinic.spec.js:288:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??toggle off restores names and keeps the selection; round trip is stable (20.0s)
+(node:40656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  21 tests\clinic.spec.js:306:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??keyboard works and focus is never trapped in Ghost Mode (20.0s)
+(node:70864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  22 tests\clinic.spec.js:325:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??toggling Ghost Mode in the error state keeps error links intact (20.1s)
+(node:70284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  23 tests\clinic.spec.js:336:3 ??clinic: Ghost X-ray ??shows name, role and state, and agrees with the browser-computed names (5.3s)
+(node:60988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  24 tests\clinic.spec.js:359:3 ??clinic: Ghost X-ray ??shows invalid state and description after a failed submit (20.1s)
+(node:71040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  25 tests\clinic.spec.js:367:3 ??clinic: Ghost X-ray ??in Ghost Mode the X-ray exposes the ambiguous (identical) names (20.0s)
+(node:876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 26 tests\clinic.spec.js:377:3 ??clinic: Ghost X-ray ??X-ray is not a live region and focusing does not announce (401ms)
+  x  27 tests\clinic.spec.js:385:3 ??clinic: axe ??default form, error, review and confirmation states have no violations (1.3s)
+
+
+  1) tests\clinic.spec.js:14:3 ??clinic: structure and names (default mode) ??page conventions and reused template assets 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('html')
+    Expected: "en"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('html') with timeout 5000ms
+      - waiting for locator('html')
+        13 횞 locator resolved to <html>??/html>
+           - unexpected value "null"
+
+
+      16 |     page.on('response', (r) => loaded.push([new URL(r.url()).pathname, r.status()]));
+      17 |     await page.goto(CLINIC);
+    > 18 |     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+         |                                        ^
+      19 |     await expect(page).toHaveTitle(/Clinic Booking/);
+      20 |     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Clinic Booking');
+      21 |     for (const r of ['banner', 'navigation', 'main', 'contentinfo']) await expect(page.getByRole(r)).toHaveCount(1);
+        at <repo>\tests\clinic.spec.js:18:40
+
+    Error Context: test-results\clinic-clinic-structure-an-9f9ea--and-reused-template-assets\error-context.md
+
+  2) tests\clinic.spec.js:28:3 ??clinic: structure and names (default mode) ??role/name/order snapshot of the form 
+
+    Error: expect(locator).toMatchAriaSnapshot(expected) failed
+
+    Locator: getByRole('form', { name: 'Your details' })
+    Expected: "- textbox \"Full name\"
+    - textbox \"Email address\"
+    - group \"Appointment times at 09:30\":
+      - radio \"09:30 with Dr. Kim\"
+      - radio \"09:30 with Dr. Park\"
+    - button \"Review booking\""
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toMatchAriaSnapshot" getByRole('form', { name: 'Your details' }) with timeout 5000ms
+      - waiting for getByRole('form', { name: 'Your details' })
+
+
+      28 |   test('role/name/order snapshot of the form', async ({ page }) => {
+      29 |     await page.goto(CLINIC);
+    > 30 |     await expect(page.getByRole('form', { name: 'Your details' })).toMatchAriaSnapshot(`
+         |                                                                    ^
+      31 |       - textbox "Full name"
+      32 |       - textbox "Email address"
+      33 |       - group "Appointment times at 09:30":
+        at <repo>\tests\clinic.spec.js:30:68
+
+    Error Context: test-results\clinic-clinic-structure-an-61e1e--order-snapshot-of-the-form\error-context.md
+
+  3) tests\clinic.spec.js:40:3 ??clinic: structure and names (default mode) ??exactly two radios at 09:30 with unique names, Kim then Park 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('radio')
+    Expected: 2
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('radio') with timeout 5000ms
+      - waiting for getByRole('radio')
+        13 횞 locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      41 |     await page.goto(CLINIC);
+      42 |     const radios = page.getByRole('radio');
+    > 43 |     await expect(radios).toHaveCount(2);
+         |                          ^
+      44 |     const names = await radios.evaluateAll((els) => els.map((e) => e.labels[0].textContent.trim().replace(/\s+/g, ' ')));
+      45 |     expect(names).toEqual(['09:30 with Dr. Kim', '09:30 with Dr. Park']);
+      46 |     expect(new Set(names).size).toBe(2);
+        at <repo>\tests\clinic.spec.js:43:26
+
+    Error Context: test-results\clinic-clinic-structure-an-febcb--unique-names-Kim-then-Park\error-context.md
+
+  4) tests\clinic.spec.js:61:3 ??clinic: structure and names (default mode) ??form is not a real submission 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.getAttribute: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for locator('#booking-form')
+
+
+      62 |     await page.goto(CLINIC);
+      63 |     const form = page.locator('#booking-form');
+    > 64 |     expect(await form.getAttribute('action')).toBeNull();
+         |                       ^
+      65 |     expect(await form.getAttribute('method')).toBeNull();
+      66 |   });
+      67 |
+        at <repo>\tests\clinic.spec.js:64:23
+
+    Error Context: test-results\clinic-clinic-structure-an-02ce9-rm-is-not-a-real-submission\error-context.md
+
+  5) tests\clinic.spec.js:68:3 ??clinic: structure and names (default mode) ??No Ghost Buttons: all buttons opaque in every view 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      70 |     const check = async () => {
+      71 |       const bs = await buttonBackgrounds(page);
+    > 72 |       expect(bs.length).toBeGreaterThan(0);
+         |                         ^
+      73 |       for (const b of bs) expect(isOpaque(b.bg), `${b.text}: ${b.bg}`).toBe(true);
+      74 |     };
+      75 |     await check();
+        at check (<repo>\tests\clinic.spec.js:72:25)
+        at <repo>\tests\clinic.spec.js:75:5
+
+    Error Context: test-results\clinic-clinic-structure-an-38742-uttons-opaque-in-every-view\error-context.md
+
+  6) tests\clinic.spec.js:91:3 ??clinic: validation and error feedback ??empty submit: summary gets focus, fields are linked to their errors 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.click: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Review booking' })
+
+
+      91 |   test('empty submit: summary gets focus, fields are linked to their errors', async ({ page }) => {
+      92 |     await page.goto(CLINIC);
+    > 93 |     await page.getByRole('button', { name: 'Review booking' }).click();
+         |                                                                ^
+      94 |
+      95 |     const summaryTitle = page.getByRole('heading', { name: 'There are 3 problems with your booking' });
+      96 |     await expect(summaryTitle).toBeFocused();
+        at <repo>\tests\clinic.spec.js:93:64
+
+    Error Context: test-results\clinic-clinic-validation-a-dbbca--are-linked-to-their-errors\error-context.md
+
+  7) tests\clinic.spec.js:118:3 ??clinic: validation and error feedback ??error links move focus to their fields 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.click: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Review booking' })
+
+
+      118 |   test('error links move focus to their fields', async ({ page }) => {
+      119 |     await page.goto(CLINIC);
+    > 120 |     await page.getByRole('button', { name: 'Review booking' }).click();
+          |                                                                ^
+      121 |     await page.getByRole('link', { name: 'Enter your email address.' }).click();
+      122 |     await expect(page.getByRole('textbox', { name: 'Email address' })).toBeFocused();
+      123 |     await page.getByRole('button', { name: 'Review booking' }).click();
+        at <repo>\tests\clinic.spec.js:120:64
+
+    Error Context: test-results\clinic-clinic-validation-a-3f0da--move-focus-to-their-fields\error-context.md
+
+  8) tests\clinic.spec.js:128:3 ??clinic: validation and error feedback ??fixing one field removes only its error state 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.fill: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('textbox', { name: 'Full name' })
+
+
+      128 |   test('fixing one field removes only its error state', async ({ page }) => {
+      129 |     await page.goto(CLINIC);
+    > 130 |     await page.getByRole('textbox', { name: 'Full name' }).fill(NAME);
+          |                                                            ^
+      131 |     await page.getByRole('button', { name: 'Review booking' }).click();
+      132 |     await expect(page.getByRole('heading', { name: 'There are 2 problems with your booking' })).toBeFocused();
+      133 |     const name = page.getByRole('textbox', { name: 'Full name' });
+        at <repo>\tests\clinic.spec.js:130:60
+
+    Error Context: test-results\clinic-clinic-validation-a-d9c74-emoves-only-its-error-state\error-context.md
+
+  9) tests\clinic.spec.js:139:3 ??clinic: validation and error feedback ??a single error is reported in the singular and invalid email text is specific 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.fill: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('textbox', { name: 'Full name' })
+
+
+       6 |
+       7 | async function fillValid(page, doctor = 'Dr. Kim') {
+    >  8 |   await page.getByRole('textbox', { name: 'Full name' }).fill(NAME);
+         |                                                          ^
+       9 |   await page.getByRole('textbox', { name: 'Email address' }).fill(EMAIL);
+      10 |   await page.getByRole('radio', { name: `09:30 with ${doctor}` }).check();
+      11 | }
+        at fillValid (<repo>\tests\clinic.spec.js:8:58)
+        at <repo>\tests\clinic.spec.js:141:11
+
+    Error Context: test-results\clinic-clinic-validation-a-dabe2-alid-email-text-is-specific\error-context.md
+
+  10) tests\clinic.spec.js:152:3 ??clinic: validation and error feedback ??errors clear on a successful retry 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.click: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Review booking' })
+
+
+      152 |   test('errors clear on a successful retry', async ({ page }) => {
+      153 |     await page.goto(CLINIC);
+    > 154 |     await page.getByRole('button', { name: 'Review booking' }).click();
+          |                                                                ^
+      155 |     await fillValid(page, 'Dr. Park');
+      156 |     await page.getByRole('button', { name: 'Review booking' }).click();
+      157 |     await expect(page.getByRole('heading', { name: 'Review your booking' })).toBeFocused();
+        at <repo>\tests\clinic.spec.js:154:64
+
+    Error Context: test-results\clinic-clinic-validation-a-8bf89-clear-on-a-successful-retry\error-context.md
+
+  11) tests\clinic.spec.js:165:3 ??clinic: review, edit and confirmation ??keyboard-only path from first field to confirmation 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator: getByRole('checkbox', { name: 'Enable Ghost Mode' })
+    Expected: focused
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeFocused" getByRole('checkbox', { name: 'Enable Ghost Mode' }) with timeout 5000ms
+      - waiting for getByRole('checkbox', { name: 'Enable Ghost Mode' })
+
+
+      168 |     await page.keyboard.press('Tab'); // header nav link
+      169 |     await page.keyboard.press('Tab'); // Ghost Mode toggle
+    > 170 |     await expect(page.getByRole('checkbox', { name: 'Enable Ghost Mode' })).toBeFocused();
+          |                                                                             ^
+      171 |     await page.keyboard.press('Tab');
+      172 |     await expect(page.getByRole('textbox', { name: 'Full name' })).toBeFocused();
+      173 |     await page.keyboard.type(NAME);
+        at <repo>\tests\clinic.spec.js:170:77
+
+    Error Context: test-results\clinic-clinic-review-edit--af19c-first-field-to-confirmation\error-context.md
+
+  12) tests\clinic.spec.js:205:3 ??clinic: review, edit and confirmation ??edit buttons return to the field with values kept and the choice editable 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.fill: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('textbox', { name: 'Full name' })
+
+
+       6 |
+       7 | async function fillValid(page, doctor = 'Dr. Kim') {
+    >  8 |   await page.getByRole('textbox', { name: 'Full name' }).fill(NAME);
+         |                                                          ^
+       9 |   await page.getByRole('textbox', { name: 'Email address' }).fill(EMAIL);
+      10 |   await page.getByRole('radio', { name: `09:30 with ${doctor}` }).check();
+      11 | }
+        at fillValid (<repo>\tests\clinic.spec.js:8:58)
+        at <repo>\tests\clinic.spec.js:207:11
+
+    Error Context: test-results\clinic-clinic-review-edit--b7d22-ept-and-the-choice-editable\error-context.md
+
+  13) tests\clinic.spec.js:229:3 ??clinic: review, edit and confirmation ??user text is shown as text, never as markup 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.fill: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('textbox', { name: 'Full name' })
+
+
+      229 |   test('user text is shown as text, never as markup', async ({ page }) => {
+      230 |     await page.goto(CLINIC);
+    > 231 |     await page.getByRole('textbox', { name: 'Full name' }).fill('<b>Bold</b> <img src=x onerror=alert(1)>');
+          |                                                            ^
+      232 |     await page.getByRole('textbox', { name: 'Email address' }).fill(EMAIL);
+      233 |     await page.getByRole('radio', { name: '09:30 with Dr. Kim' }).check();
+      234 |     await page.getByRole('button', { name: 'Review booking' }).click();
+        at <repo>\tests\clinic.spec.js:231:60
+
+    Error Context: test-results\clinic-clinic-review-edit--48335-own-as-text-never-as-markup\error-context.md
+
+  14) tests\clinic.spec.js:239:3 ??clinic: review, edit and confirmation ??confirmation, then start over gives an empty form 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.fill: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('textbox', { name: 'Full name' })
+
+
+       6 |
+       7 | async function fillValid(page, doctor = 'Dr. Kim') {
+    >  8 |   await page.getByRole('textbox', { name: 'Full name' }).fill(NAME);
+         |                                                          ^
+       9 |   await page.getByRole('textbox', { name: 'Email address' }).fill(EMAIL);
+      10 |   await page.getByRole('radio', { name: `09:30 with ${doctor}` }).check();
+      11 | }
+        at fillValid (<repo>\tests\clinic.spec.js:8:58)
+        at <repo>\tests\clinic.spec.js:241:11
+
+    Error Context: test-results\clinic-clinic-review-edit--6c1d6-rt-over-gives-an-empty-form\error-context.md
+
+  15) tests\clinic.spec.js:252:3 ??clinic: review, edit and confirmation ??no real submission: only static GETs, no storage 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.fill: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('textbox', { name: 'Full name' })
+
+
+       6 |
+       7 | async function fillValid(page, doctor = 'Dr. Kim') {
+    >  8 |   await page.getByRole('textbox', { name: 'Full name' }).fill(NAME);
+         |                                                          ^
+       9 |   await page.getByRole('textbox', { name: 'Email address' }).fill(EMAIL);
+      10 |   await page.getByRole('radio', { name: `09:30 with ${doctor}` }).check();
+      11 | }
+        at fillValid (<repo>\tests\clinic.spec.js:8:58)
+        at <repo>\tests\clinic.spec.js:256:11
+
+    Error Context: test-results\clinic-clinic-review-edit--1ff8c-only-static-GETs-no-storage\error-context.md
+
+  16) tests\clinic.spec.js:268:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??default mode is labeled as the fixed accessible design 
+
+    Error: expect(locator).not.toBeChecked() failed
+
+    Locator: getByRole('checkbox', { name: 'Enable Ghost Mode' })
+    Expected: not checked
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "not toBeChecked" getByRole('checkbox', { name: 'Enable Ghost Mode' }) with timeout 5000ms
+      - waiting for getByRole('checkbox', { name: 'Enable Ghost Mode' })
+
+
+      268 |   test('default mode is labeled as the fixed accessible design', async ({ page }) => {
+      269 |     await page.goto(CLINIC);
+    > 270 |     await expect(toggle(page)).not.toBeChecked();
+          |                                    ^
+      271 |     await expect(page.locator('#mode-banner')).toContainText('Default mode: fixed accessible design');
+      272 |   });
+      273 |
+        at <repo>\tests\clinic.spec.js:270:36
+
+    Error Context: test-results\clinic-clinic-Ghost-Mode-o-532a8-the-fixed-accessible-design\error-context.md
+
+  17) tests\clinic.spec.js:274:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??on: both same-time radios share one name; labeled intentional, not a baseline 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.check: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('checkbox', { name: 'Enable Ghost Mode' })
+
+
+      274 |   test('on: both same-time radios share one name; labeled intentional, not a baseline', async ({ page }) => {
+      275 |     await page.goto(CLINIC);
+    > 276 |     await toggle(page).check();
+          |                        ^
+      277 |     await expect(page.locator('#mode-banner')).toContainText('Ghost Mode');
+      278 |     await expect(page.locator('#mode-banner')).toContainText('intentionally');
+      279 |     await expect(page.locator('#mode-banner')).toContainText('not a natural baseline');
+        at <repo>\tests\clinic.spec.js:276:24
+
+    Error Context: test-results\clinic-clinic-Ghost-Mode-o-38457--intentional-not-a-baseline\error-context.md
+
+  18) tests\clinic.spec.js:288:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??toggle off restores names and keeps the selection; round trip is stable 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.check: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('radio', { name: '09:30 with Dr. Park' })
+
+
+      288 |   test('toggle off restores names and keeps the selection; round trip is stable', async ({ page }) => {
+      289 |     await page.goto(CLINIC);
+    > 290 |     await page.getByRole('radio', { name: '09:30 with Dr. Park' }).check();
+          |                                                                    ^
+      291 |     for (let i = 0; i < 3; i += 1) {
+      292 |       await toggle(page).check();
+      293 |       await expect(page.getByRole('radio', { name: '09:30', exact: true })).toHaveCount(2);
+        at <repo>\tests\clinic.spec.js:290:68
+
+    Error Context: test-results\clinic-clinic-Ghost-Mode-o-9a833-ection-round-trip-is-stable\error-context.md
+
+  19) tests\clinic.spec.js:306:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??keyboard works and focus is never trapped in Ghost Mode 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.focus: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('checkbox', { name: 'Enable Ghost Mode' })
+
+
+      306 |   test('keyboard works and focus is never trapped in Ghost Mode', async ({ page }) => {
+      307 |     await page.goto(CLINIC);
+    > 308 |     await toggle(page).focus();
+          |                        ^
+      309 |     await page.keyboard.press('Space');
+      310 |     await expect(toggle(page)).toBeChecked();
+      311 |     await expect(toggle(page)).toBeFocused();
+        at <repo>\tests\clinic.spec.js:308:24
+
+    Error Context: test-results\clinic-clinic-Ghost-Mode-o-0f4b8-never-trapped-in-Ghost-Mode\error-context.md
+
+  20) tests\clinic.spec.js:325:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??toggling Ghost Mode in the error state keeps error links intact 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.click: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Review booking' })
+
+
+      325 |   test('toggling Ghost Mode in the error state keeps error links intact', async ({ page }) => {
+      326 |     await page.goto(CLINIC);
+    > 327 |     await page.getByRole('button', { name: 'Review booking' }).click();
+          |                                                                ^
+      328 |     await toggle(page).check();
+      329 |     await expect(page.getByRole('radio', { name: '09:30', exact: true }).first()).toHaveAttribute('aria-invalid', 'true');
+      330 |     await toggle(page).uncheck();
+        at <repo>\tests\clinic.spec.js:327:64
+
+    Error Context: test-results\clinic-clinic-Ghost-Mode-o-836f1-te-keeps-error-links-intact\error-context.md
+
+  21) tests\clinic.spec.js:336:3 ??clinic: Ghost X-ray ??shows name, role and state, and agrees with the browser-computed names 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('radio', { name: '09:30 with Dr. Kim' })
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('radio', { name: '09:30 with Dr. Kim' }) with timeout 5000ms
+      - waiting for getByRole('radio', { name: '09:30 with Dr. Kim' })
+        13 횞 locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      342 |       const label = `09:30 with ${doctor}`;
+      343 |       const radio = page.getByRole('radio', { name: label });
+    > 344 |       await expect(radio).toHaveCount(1); // browser agrees the name is unique
+          |                           ^
+      345 |       await radio.focus();
+      346 |       await expect(name).toHaveText(label);
+      347 |       await expect(role).toHaveText('radio');
+        at <repo>\tests\clinic.spec.js:344:27
+
+    Error Context: test-results\clinic-clinic-Ghost-X-ray--2508b--the-browser-computed-names\error-context.md
+
+  22) tests\clinic.spec.js:359:3 ??clinic: Ghost X-ray ??shows invalid state and description after a failed submit 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.click: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Review booking' })
+
+
+      359 |   test('shows invalid state and description after a failed submit', async ({ page }) => {
+      360 |     await page.goto(CLINIC);
+    > 361 |     await page.getByRole('button', { name: 'Review booking' }).click();
+          |                                                                ^
+      362 |     await page.getByRole('textbox', { name: 'Full name' }).focus();
+      363 |     await expect(page.locator('[data-xray-state]')).toContainText('invalid');
+      364 |     await expect(page.locator('[data-xray-state]')).toContainText('description: Error: Enter your full name');
+        at <repo>\tests\clinic.spec.js:361:64
+
+    Error Context: test-results\clinic-clinic-Ghost-X-ray--8a055-ption-after-a-failed-submit\error-context.md
+
+  23) tests\clinic.spec.js:367:3 ??clinic: Ghost X-ray ??in Ghost Mode the X-ray exposes the ambiguous (identical) names 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.check: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('checkbox', { name: 'Enable Ghost Mode' })
+
+
+      367 |   test('in Ghost Mode the X-ray exposes the ambiguous (identical) names', async ({ page }) => {
+      368 |     await page.goto(CLINIC);
+    > 369 |     await page.getByRole('checkbox', { name: 'Enable Ghost Mode' }).check();
+          |                                                                     ^
+      370 |     const radios = page.getByRole('radio');
+      371 |     await radios.nth(0).focus();
+      372 |     await expect(page.locator('[data-xray-name]')).toHaveText('09:30');
+        at <repo>\tests\clinic.spec.js:369:69
+
+    Error Context: test-results\clinic-clinic-Ghost-X-ray--4141f-e-ambiguous-identical-names\error-context.md
+
+  24) tests\clinic.spec.js:385:3 ??clinic: axe ??default form, error, review and confirmation states have no violations 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 37
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "document-title",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       "html",
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "html-has-lang",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       "html",
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "landmark-one-main",
+    +     "impact": "moderate",
+    +     "nodes": Array [
+    +       "html",
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "page-has-heading-one",
+    +     "impact": "moderate",
+    +     "nodes": Array [
+    +       "html",
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "region",
+    +     "impact": "moderate",
+    +     "nodes": Array [
+    +       "pre",
+    +     ],
+    +   },
+    + ]
+
+       at helpers.js:21
+
+      19 |
+      20 | export async function expectAxeClean(page) {
+    > 21 |   expect(await axeViolations(page)).toEqual([]);
+         |                                     ^
+      22 | }
+      23 |
+      24 | const DESCRIBE = `
+        at expectAxeClean (<repo>\tests\helpers.js:21:37)
+        at <repo>\tests\clinic.spec.js:387:5
+
+    Error Context: test-results\clinic-clinic-axe-default--1a095-n-states-have-no-violations\error-context.md
+
+  24 failed
+    tests\clinic.spec.js:14:3 ??clinic: structure and names (default mode) ??page conventions and reused template assets 
+    tests\clinic.spec.js:28:3 ??clinic: structure and names (default mode) ??role/name/order snapshot of the form 
+    tests\clinic.spec.js:40:3 ??clinic: structure and names (default mode) ??exactly two radios at 09:30 with unique names, Kim then Park 
+    tests\clinic.spec.js:61:3 ??clinic: structure and names (default mode) ??form is not a real submission 
+    tests\clinic.spec.js:68:3 ??clinic: structure and names (default mode) ??No Ghost Buttons: all buttons opaque in every view 
+    tests\clinic.spec.js:91:3 ??clinic: validation and error feedback ??empty submit: summary gets focus, fields are linked to their errors 
+    tests\clinic.spec.js:118:3 ??clinic: validation and error feedback ??error links move focus to their fields 
+    tests\clinic.spec.js:128:3 ??clinic: validation and error feedback ??fixing one field removes only its error state 
+    tests\clinic.spec.js:139:3 ??clinic: validation and error feedback ??a single error is reported in the singular and invalid email text is specific 
+    tests\clinic.spec.js:152:3 ??clinic: validation and error feedback ??errors clear on a successful retry 
+    tests\clinic.spec.js:165:3 ??clinic: review, edit and confirmation ??keyboard-only path from first field to confirmation 
+    tests\clinic.spec.js:205:3 ??clinic: review, edit and confirmation ??edit buttons return to the field with values kept and the choice editable 
+    tests\clinic.spec.js:229:3 ??clinic: review, edit and confirmation ??user text is shown as text, never as markup 
+    tests\clinic.spec.js:239:3 ??clinic: review, edit and confirmation ??confirmation, then start over gives an empty form 
+    tests\clinic.spec.js:252:3 ??clinic: review, edit and confirmation ??no real submission: only static GETs, no storage 
+    tests\clinic.spec.js:268:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??default mode is labeled as the fixed accessible design 
+    tests\clinic.spec.js:274:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??on: both same-time radios share one name; labeled intentional, not a baseline 
+    tests\clinic.spec.js:288:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??toggle off restores names and keeps the selection; round trip is stable 
+    tests\clinic.spec.js:306:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??keyboard works and focus is never trapped in Ghost Mode 
+    tests\clinic.spec.js:325:3 ??clinic: Ghost Mode (opt-in, intentionally broken demo) ??toggling Ghost Mode in the error state keeps error links intact 
+    tests\clinic.spec.js:336:3 ??clinic: Ghost X-ray ??shows name, role and state, and agrees with the browser-computed names 
+    tests\clinic.spec.js:359:3 ??clinic: Ghost X-ray ??shows invalid state and description after a failed submit 
+    tests\clinic.spec.js:367:3 ??clinic: Ghost X-ray ??in Ghost Mode the X-ray exposes the ambiguous (identical) names 
+    tests\clinic.spec.js:385:3 ??clinic: axe ??default form, error, review and confirmation states have no violations 
+  3 passed (6.6m)

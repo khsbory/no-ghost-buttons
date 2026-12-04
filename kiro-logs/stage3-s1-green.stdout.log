@@ -1,0 +1,34 @@
+npm warn cli npm v12.0.2 does not support Node.js v25.0.0. This version of npm supports the following node versions: `^22.22.2 || ^24.15.0 || >=26.0.0`. You can find the latest version at https://nodejs.org/.
+npm notice run npx
+npm notice run playwright test tests/template.spec.js tests/portal.spec.js tests/build.spec.js --grep-invert open each app|subpath and only|dist contains --reporter=list
+
+Running 20 tests using 3 workers
+
+(node:70528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\build.spec.js:24:3 ??static build (served from /kiroween2026/ subpath) ??shipped files use relative URLs only (17ms)
+  ok  4 tests\build.spec.js:57:3 ??static build (served from /kiroween2026/ subpath) ??package scripts exist: test, build, ghost-report (5ms)
+  ok  5 tests\build.spec.js:64:3 ??static build (served from /kiroween2026/ subpath) ??generated output and transient evidence are git-ignored (6ms)
+  ok  6 tests\build.spec.js:71:3 ??static build (served from /kiroween2026/ subpath) ??no auto-fix hooks: hooks only run commands that report (3ms)
+  ok  2 tests\template.spec.js:5:3 ??template skeleton ??page conventions: lang, title, one h1, landmarks (1.1s)
+  ok  3 tests\portal.spec.js:6:3 ??portal ??role/name/order: heading and clearly named links to both apps (1.1s)
+  ok  7 tests\template.spec.js:16:3 ??template skeleton ??role/name/order snapshot of the example controls (759ms)
+  ok  8 tests\portal.spec.js:21:3 ??portal ??explains demo modes without claiming Ghost Mode is the natural baseline (788ms)
+  ok 10 tests\portal.spec.js:42:3 ??portal ??all hrefs are relative (656ms)
+  ok  9 tests\template.spec.js:29:3 ??template skeleton ??skip link is first in tab order and moves focus to main (777ms)
+  ok 11 tests\portal.spec.js:49:3 ??portal ??Tab reaches skip link first; buttons (if any) are not ghost buttons (602ms)
+  ok 12 tests\template.spec.js:39:3 ??template skeleton ??keyboard: tab order equals DOM order and does not trap (680ms)
+  ok 14 tests\template.spec.js:53:3 ??template skeleton ??No Ghost Buttons: every button has an opaque background (563ms)
+  ok 13 tests\portal.spec.js:56:3 ??portal ??axe: no violations (1.6s)
+  ok 16 tests\portal.spec.js:62:1 ??LICENSE is MIT, 2026 Hyongsop Kim (5ms)
+  ok 15 tests\template.spec.js:60:3 ??template skeleton ??axe: no violations (1.4s)
+  ok 17 tests\template.spec.js:67:3 ??Ghost X-ray ??is a labeled footer, not a screen reader, with no live region (427ms)
+  ok 18 tests\template.spec.js:75:3 ??Ghost X-ray ??shows name, role and state of the focused element (630ms)
+  ok 19 tests\template.spec.js:102:3 ??Ghost X-ray ??name computation follows the accname precedence for supported controls (383ms)
+  ok 20 tests\template.spec.js:136:3 ??Ghost X-ray ??X-ray does not move focus or take focus on its own (546ms)
+
+  20 passed (10.1s)
