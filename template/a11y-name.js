@@ -216,8 +216,11 @@ export function getState(el) {
   if (el.getAttribute('role') && el.hasAttribute('aria-checked')) s.push(`aria-checked=${el.getAttribute('aria-checked')}`);
   if (el.hasAttribute('aria-expanded')) s.push(el.getAttribute('aria-expanded') === 'true' ? 'expanded' : 'collapsed');
   if (el.hasAttribute('aria-pressed')) s.push(`pressed=${el.getAttribute('aria-pressed')}`);
+  // A native radio takes required/invalid from its named radiogroup, which carries the attributes.
+  const group = role === 'radio' && tag === 'input' ? el.closest('[role="radiogroup"]') : null;
   if (el.getAttribute('aria-invalid') === 'true') s.push('invalid');
-  if (el.required || el.getAttribute('aria-required') === 'true') s.push('required');
+  else if (group?.getAttribute('aria-invalid') === 'true') s.push('group invalid');
+  if (el.required || el.getAttribute('aria-required') === 'true' || group?.getAttribute('aria-required') === 'true') s.push('required');
   if (el.disabled || el.getAttribute('aria-disabled') === 'true') s.push('disabled');
   if (el.readOnly) s.push('read-only');
   if (tag === 'progress') {
@@ -236,6 +239,15 @@ export function getState(el) {
         .join(' '),
     );
     if (text) s.push(`description: ${text}`);
+  } else if (group?.hasAttribute('aria-describedby')) {
+    const text = clean(
+      group
+        .getAttribute('aria-describedby')
+        .split(/\s+/)
+        .map((id) => el.ownerDocument.getElementById(id)?.textContent ?? '')
+        .join(' '),
+    );
+    if (text) s.push(`group description: ${text}`);
   }
   return s;
 }

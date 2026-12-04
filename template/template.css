@@ -5,19 +5,50 @@
    - Colors are text-first: status never relies on color alone. */
 
 :root {
+  /* Color: dark-purple masthead (--ngb-ink), light content, one restrained pumpkin accent.
+     Contrast: text on bg 16:1, brand on bg 10:1, ink on pumpkin 8:1, white on ink 17:1,
+     pumpkin-light on ink 12:1, error on surface 7:1, ok on surface 8:1. */
   --ngb-bg: #faf7ff;
   --ngb-surface: #ffffff;
   --ngb-text: #1c1530;
   --ngb-muted: #4a4560;
+  --ngb-ink: #1c1530;
   --ngb-brand: #4b2a7b;
   --ngb-brand-text: #ffffff;
   --ngb-brand-dark: #34195a;
+  --ngb-tint: #e7defa;
+  --ngb-tint-hover: #d6c8f2;
   --ngb-border: #6b6485;
+  --ngb-disabled-bg: #d9d4e6;
+  --ngb-disabled-text: #3b3552;
   --ngb-error: #a10b2d;
+  --ngb-error-bg: #fff0f3;
   --ngb-ok: #0b5d2a;
   --ngb-warn-bg: #fff3d6;
+  --ngb-pumpkin: #ffa23a;
+  --ngb-pumpkin-light: #ffd9a8;
+  --ngb-on-dark-muted: #e6e0f5;
   --ngb-focus: #1c1530;
   --ngb-focus-halo: #ffbf47;
+  --ngb-focus-on-dark: #ffffff;
+  /* Decorative accents only (borders), never behind text. Dark surfaces: pumpkin to violet.
+     Light surfaces: deeper pumpkin #d9650a to purple #6b3fa0 (both >= 3:1 on #faf7ff). */
+  --ngb-accent-dark: linear-gradient(90deg, #ffa23a 0%, #ff7a1a 40%, #9a63e0 100%);
+  --ngb-accent-light: linear-gradient(135deg, #d9650a 0%, #6b3fa0 100%);
+
+  /* Spacing scale. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  /* Type scale. */
+  --text-sm: 0.875rem;
+  --text-lg: 1.35rem;
+  --text-xl: 1.75rem;
+  --leading-tight: 1.2;
+  --radius: 0.375rem;
   font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   line-height: 1.5;
 }
@@ -42,37 +73,53 @@ body {
   position: absolute;
   left: 0.5rem;
   top: -4rem;
-  background: var(--ngb-brand);
-  color: var(--ngb-brand-text);
-  padding: 0.5rem 1rem;
-  border-radius: 0.25rem;
-  z-index: 10;
+  background: var(--ngb-pumpkin);
+  color: var(--ngb-ink);
+  font-weight: 700;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  z-index: 30;
 }
 .skip-link:focus {
-  top: 0.5rem;
+  top: var(--space-2);
 }
 
 .site-header {
-  background: var(--ngb-surface);
-  border-bottom: 2px solid var(--ngb-brand);
-  padding: 0.75rem 1.25rem;
+  background: var(--ngb-ink);
+  color: var(--ngb-brand-text);
+  border-bottom: 4px solid var(--ngb-pumpkin);
+  border-image: var(--ngb-accent-dark) 1;
+  padding: var(--space-3) var(--space-5);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: var(--space-2) var(--space-5);
   align-items: center;
   justify-content: space-between;
 }
 .brand {
   margin: 0;
   font-weight: 700;
-  color: var(--ngb-brand);
+  color: var(--ngb-brand-text);
 }
 .site-header ul {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: var(--space-4);
   list-style: none;
   margin: 0;
   padding: 0;
+}
+.site-header a {
+  color: var(--ngb-pumpkin-light);
+}
+.site-header a:hover {
+  color: var(--ngb-brand-text);
+}
+/* Dark areas: white ring, amber halo (light areas keep the dark ring). */
+.site-header :focus-visible,
+.skip-link:focus-visible {
+  outline-color: var(--ngb-focus-on-dark);
+  box-shadow: 0 0 0 6px var(--ngb-focus-halo);
 }
 
 main {
@@ -80,20 +127,24 @@ main {
   width: 100%;
   max-width: 44rem;
   margin: 0 auto;
-  padding: 1.25rem;
+  min-width: 0;
+  padding: var(--space-6) var(--space-4);
+  overflow-wrap: break-word;
 }
 main:focus {
   outline: none; /* main is only a programmatic skip-link target; focus is shown by scroll position */
 }
 
 h1 {
-  font-size: 1.75rem;
-  line-height: 1.2;
-  margin: 0 0 0.75rem;
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  margin: 0 0 var(--space-3);
+  color: var(--ngb-brand-dark);
 }
 h2 {
-  font-size: 1.35rem;
-  margin: 1.25rem 0 0.5rem;
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+  margin: var(--space-5) 0 var(--space-2);
 }
 [tabindex="-1"]:focus {
   outline: 3px solid var(--ngb-focus);
@@ -125,8 +176,8 @@ button,
   background: var(--ngb-brand);
   color: var(--ngb-brand-text);
   border: 2px solid var(--ngb-brand-dark);
-  border-radius: 0.375rem;
-  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-4);
   min-height: 2.75rem;
   cursor: pointer;
 }
@@ -134,35 +185,35 @@ button:hover {
   background: var(--ngb-brand-dark);
 }
 button:disabled {
-  background: #d9d4e6;
-  color: #3b3552;
-  border-color: #6b6485;
+  background: var(--ngb-disabled-bg);
+  color: var(--ngb-disabled-text);
+  border-color: var(--ngb-border);
   cursor: not-allowed;
 }
 /* Secondary buttons are still solid: only the fill color differs. */
 button.secondary {
-  background: #e7defa;
+  background: var(--ngb-tint);
   color: var(--ngb-brand-dark);
   border-color: var(--ngb-brand);
 }
 button.secondary:hover {
-  background: #d6c8f2;
+  background: var(--ngb-tint-hover);
 }
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
 }
 
 /* Forms */
 label {
   display: block;
   font-weight: 600;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-1);
 }
 .field {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 input[type="text"],
 input[type="email"],
@@ -170,9 +221,9 @@ select,
 textarea {
   font: inherit;
   width: 100%;
-  padding: 0.5rem 0.6rem;
+  padding: var(--space-2) var(--space-3);
   border: 2px solid var(--ngb-border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   background: var(--ngb-surface);
   color: var(--ngb-text);
 }
@@ -182,9 +233,10 @@ input[aria-invalid="true"] {
 }
 fieldset {
   border: 2px solid var(--ngb-border);
-  border-radius: 0.375rem;
-  padding: 0.75rem 1rem 1rem;
-  margin: 0 0 1rem;
+  border-radius: var(--radius);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  margin: 0 0 var(--space-4);
   background: var(--ngb-surface);
 }
 legend {
@@ -214,9 +266,9 @@ input[type="checkbox"] {
 .error-summary {
   border: 3px solid var(--ngb-error);
   background: var(--ngb-surface);
-  padding: 0.75rem 1rem;
-  margin-bottom: 1rem;
-  border-radius: 0.375rem;
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius);
 }
 .error-summary h2 {
   margin-top: 0;
@@ -224,27 +276,27 @@ input[type="checkbox"] {
 }
 .hint {
   background: var(--ngb-warn-bg);
-  border-left: 6px solid var(--ngb-brand);
-  padding: 0.5rem 0.75rem;
-  margin: 0.75rem 0;
+  border-left: 6px solid var(--ngb-pumpkin);
+  padding: var(--space-2) var(--space-3);
+  margin: var(--space-3) 0;
 }
 .panel {
   background: var(--ngb-surface);
   border: 2px solid var(--ngb-border);
-  border-radius: 0.5rem;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 .notice {
   border: 2px dashed var(--ngb-brand);
   background: var(--ngb-surface);
-  padding: 0.5rem 0.75rem;
-  margin-bottom: 1rem;
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
 }
 .notice.ghost {
   border-style: solid;
   border-color: var(--ngb-error);
-  background: #fff0f3;
+  background: var(--ngb-error-bg);
 }
 .feedback-ok {
   color: var(--ngb-ok);
@@ -274,27 +326,67 @@ progress {
   accent-color: var(--ngb-brand);
 }
 
-/* Ghost X-ray: plain block in normal flow at page end. Not fixed, so it never covers focus. */
+/* Ghost X-ray: pinned to the bottom of the viewport. Its height is capped (--xray-max) and it
+   scrolls internally, so it can never fill the screen, even at 200% zoom. Body reserves the same
+   amount of space and scroll-padding keeps focused controls from sliding underneath it. */
+:root {
+  --xray-max: min(36vh, 12rem);
+  /* Clear space between the footer and a focused control. The focus ring reaches 6px outside the
+     control (box-shadow spread), so 1.5rem leaves at least 18px of visible gap above the footer. */
+  --xray-gap: 1.5rem;
+}
+html {
+  scroll-padding-bottom: calc(var(--xray-max) + var(--xray-gap));
+}
+body {
+  padding-bottom: calc(var(--xray-max) + var(--xray-gap));
+}
 .xray {
-  background: #1c1530;
-  color: #ffffff;
-  padding: 0.75rem 1.25rem;
-  margin-top: 2rem;
-  font-size: 0.95rem;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  width: 100%;
+  max-height: var(--xray-max);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--ngb-ink);
+  color: var(--ngb-brand-text);
+  scroll-padding: var(--space-2);
+  padding: 0.4rem max(1rem, env(safe-area-inset-right)) max(0.4rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  border-top: 3px solid var(--ngb-pumpkin);
+  border-image: var(--ngb-accent-dark) 1;
+  /* Row 1: title, explanation, disclosure toggle side by side (same order as the DOM).
+     Row 2: the details, full width. */
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 0.25rem 1rem;
+  align-items: center;
+}
+.xray > div {
+  grid-column: 1 / -1;
 }
 .xray h2 {
-  font-size: 1rem;
-  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  margin: 0;
 }
 .xray p {
-  margin: 0 0 0.5rem;
-  color: #e6e0f5;
+  margin: 0;
+  color: var(--ngb-on-dark-muted);
 }
+.xray h2 + p {
+  font-size: 0.8rem;
+}
+/* Two label/value pairs per row, so name, role, state and method fit in two rows. */
 .xray dl {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.15rem 1rem;
-  margin: 0.5rem 0 0;
+  grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr);
+  gap: 0.1rem 0.75rem;
+  margin: 0;
 }
 .xray dt {
   font-weight: 700;
@@ -309,13 +401,33 @@ progress {
   font-weight: 400;
   margin: 0;
   gap: 0.5rem;
+  align-items: center;
 }
 .xray :focus-visible {
-  outline-color: #ffffff;
-  box-shadow: 0 0 0 6px #ffbf47;
+  outline-color: var(--ngb-focus-on-dark);
+  box-shadow: 0 0 0 6px var(--ngb-focus-halo);
 }
 .xray a {
-  color: #ffd98a;
+  color: var(--ngb-pumpkin-light);
+}
+@media (max-width: 40rem) {
+  .xray {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xray dl {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+}
+@media (max-width: 30rem) {
+  .xray dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xray dd {
+    margin-bottom: 0.15rem;
+  }
+  dl.summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -345,6 +457,116 @@ dl.summary > div {
 }
 .demo-list li {
   margin-bottom: 0.75rem;
+}
+
+/* Portal only: scoped with :has(.demo-list), no markup change. Without :has support the portal
+   simply keeps the narrow template layout. */
+main:has(.demo-list) {
+  max-width: 70rem;
+  padding-top: var(--space-6);
+}
+main:has(.demo-list) h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 4px solid var(--ngb-pumpkin);
+  border-image: var(--ngb-accent-light) 1;
+}
+main:has(.demo-list) > p,
+main:has(.demo-list) > ul:not(.demo-list) {
+  max-width: 62ch;
+}
+main:has(.demo-list) > h1 + p {
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  line-height: 1.55;
+}
+main:has(.demo-list) .demo-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  list-style: none;
+  margin: var(--space-5) 0 var(--space-6);
+  padding: 0;
+}
+/* Card: solid white background-color (no background-image, so text contrast is computable);
+   the gradient accent lives only in the border via border-image (decorative, never behind text). */
+main:has(.demo-list) .demo-list li {
+  margin: 0;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border: 2px solid var(--ngb-brand);
+  border-top-width: 6px;
+  border-image: var(--ngb-accent-light) 1;
+  background-color: var(--ngb-surface);
+  color: var(--ngb-text);
+  line-height: 1.55;
+}
+main:has(.demo-list) .demo-list a {
+  font-weight: 700;
+}
+@media (min-width: 40rem) {
+  main:has(.demo-list) .demo-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  main:has(.demo-list) .demo-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (forced-colors: active) {
+  .site-header,
+  .xray,
+  main:has(.demo-list) h1 {
+    border-image: none;
+    border-color: CanvasText;
+  }
+  main:has(.demo-list) .demo-list li {
+    border-image: none;
+    border-color: CanvasText;
+    background: Canvas;
+  }
+}
+
+/* Phones (<= 600px): compact footer. Border-box cap of 15dvh (15vh fallback) includes padding,
+   border and safe-area inset; body padding and scroll-padding use the same variable. */
+:root {
+  --xray-cap-small: 15vh;
+}
+@supports (height: 1dvh) {
+  :root {
+    --xray-cap-small: 15dvh;
+  }
+}
+@media (max-width: 37.5rem) {
+  :root {
+    --xray-max: var(--xray-cap-small);
+    --xray-gap: 1rem;
+  }
+  .xray {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    padding: 0.4rem max(0.75rem, env(safe-area-inset-right)) max(0.4rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  }
+  .xray h2 {
+    font-size: 0.875rem;
+  }
+  /* The explanatory paragraph is not referenced by aria-labelledby/describedby (xray.js sets no
+     aria relations), so it is dropped here to keep name, role and state in view. */
+  .xray h2 + p {
+    display: none;
+  }
+  .xray dl {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0 0.5rem;
+  }
+  .xray dd {
+    margin-bottom: 0;
+  }
+  main:has(.demo-list) {
+    padding-top: var(--space-5);
+  }
 }
 output.feedback {
   display: block;

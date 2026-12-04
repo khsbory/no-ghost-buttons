@@ -1,0 +1,84 @@
+{
+  "format": "sanitized run receipts; raw Kiro session transcripts stay private",
+  "runs": [
+    {
+      "run": "m3-xray-css",
+      "engine": "Kiro CLI v3",
+      "status": "success",
+      "source_jsonl_sha256": "818b6ba0f1635de77fdabb64ed563af613ec14aef36b457c47e1dc4e6ed3ebf5"
+    },
+    {
+      "run": "m3-xray-css-qa-fix",
+      "engine": "Kiro CLI v3",
+      "status": "success",
+      "source_jsonl_sha256": "e930ab632ffa70993313d0d0f390ce9dc6d2c699ac28fa9ff25ed6a1afba1ae2"
+    },
+    {
+      "run": "m4-design",
+      "engine": "Kiro CLI v3",
+      "status": "success",
+      "source_jsonl_sha256": "9b415b6bfa20f9ed821a3091a9acd492c491cc6646d05eabb30a4aa5d54ddb7d"
+    },
+    {
+      "run": "m4-safari-red",
+      "engine": "Kiro CLI v3",
+      "status": "success",
+      "source_jsonl_sha256": "0d5dc8592b7a3659626d14b6a4d9838148e0b0bc54112f82220b994365bd1c0e"
+    },
+    {
+      "run": "m4-safari-green",
+      "engine": "Kiro CLI v3",
+      "status": "success",
+      "source_jsonl_sha256": "7c48bb669d743ba20e0dead38923936f5af5015d325f485ff5a259a331f05f8c"
+    },
+    {
+      "run": "m4-design-refinement",
+      "engine": "Kiro CLI v3",
+      "status": "success",
+      "source_jsonl_sha256": "481fbc7b94d874d452e3d08a1e1c6c4dd6fba142f35e4a9b94804030fcc4dbbf"
+    },
+    {
+      "run": "m4-design-axe-fix",
+      "engine": "Kiro CLI v3",
+      "status": "success",
+      "source_jsonl_sha256": "71055119e6d6705cfc4ec5bfd5e29d4eaae3166c199c67a275b5db324f0057d1"
+    },
+    {
+      "run": "m4-safari-disclosure",
+      "engine": "Kiro CLI v3",
+      "status": "success",
+      "source_jsonl_sha256": "133ae93b94d917dc8b061df8976e107ace0e6d6c535ade460dc68f28053ce4ac"
+    }
+  ],
+  "safari_red": {
+    "exitCode": 1,
+    "passed": 100,
+    "failed": 1
+  },
+  "independent_playwright": {
+    "passed": 102,
+    "failed": 0
+  },
+  "webkit": {
+    "engine": "Playwright WebKit 27.2 on Windows",
+    "voiceOverNotTested": true,
+    "nativeRequired": 0,
+    "ariaRequired": 3,
+    "states": [
+      0,
+      3,
+      0
+    ],
+    "invalidElements": [
+      "name",
+      "email",
+      "slot-group"
+    ],
+    "subsequentRequests": []
+  },
+  "screen_summary": {
+    "css_sha256": "e2e9c08dca4c14e401f76ff8553ca66814c1365c904688b731269c27b3859220",
+    "checked": 9,
+    "contrast_passed": 9
+  }
+}

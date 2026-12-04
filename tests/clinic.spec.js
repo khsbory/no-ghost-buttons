@@ -30,7 +30,7 @@ test.describe('clinic: structure and names (default mode)', () => {
     await expect(page.getByRole('form', { name: 'Your details' })).toMatchAriaSnapshot(`
       - textbox "Full name"
       - textbox "Email address"
-      - group "Appointment times at 09:30":
+      - radiogroup "Appointment times at 09:30":
         - radio "09:30 with Dr. Kim"
         - radio "09:30 with Dr. Park"
       - button "Review booking"
@@ -52,8 +52,11 @@ test.describe('clinic: structure and names (default mode)', () => {
 
   test('no ARIA overrides that mask names, no redundant roles', async ({ page }) => {
     await page.goto(CLINIC);
-    expect(await page.locator('form [aria-label], form [aria-labelledby], form [role]').count()).toBe(0);
-    expect(await page.locator('main [role]').count()).toBe(0);
+    // Only the slot group carries role and legend naming (radiogroup); no control name is overridden.
+    expect(await page.locator('form [aria-label], form [aria-labelledby], form [role]').evaluateAll((els) => els.map((e) => e.id))).toEqual(['slot-group']);
+    expect(await page.locator('main [role]:not(#slot-group)').count()).toBe(0);
+    await expect(page.locator('#slot-group')).toHaveAttribute('role', 'radiogroup');
+    expect(await page.locator('input[aria-label], input[aria-labelledby], input[role]').count()).toBe(0);
     // Fields are not marked invalid before any error.
     expect(await page.locator('[aria-invalid]').count()).toBe(0);
   });
@@ -106,10 +109,11 @@ test.describe('clinic: validation and error feedback', () => {
     await expect(fields.name).toHaveAccessibleDescription('Error: Enter your full name (at least 2 characters).');
     await expect(fields.email).toHaveAttribute('aria-invalid', 'true');
     await expect(fields.email).toHaveAccessibleDescription('Error: Enter your email address.');
-    for (const r of [fields.kim, fields.park]) {
-      await expect(r).toHaveAttribute('aria-invalid', 'true');
-      await expect(r).toHaveAccessibleDescription('Error: Choose an appointment time.');
-    }
+    // Invalid and the description live on the named radiogroup, not on the individual radios.
+    const group = page.getByRole('radiogroup', { name: 'Appointment times at 09:30' });
+    await expect(group).toHaveAttribute('aria-invalid', 'true');
+    await expect(group).toHaveAccessibleDescription('Error: Choose an appointment time.');
+    for (const r of [fields.kim, fields.park]) await expect(r).not.toHaveAttribute('aria-invalid', /.*/);
     // The describedby id points to a visible element.
     const ids = await fields.name.getAttribute('aria-describedby');
     await expect(page.locator(`#${ids}`)).toBeVisible();
@@ -158,6 +162,48 @@ test.describe('clinic: validation and error feedback', () => {
     await page.getByRole('button', { name: 'Edit name' }).click();
     expect(await page.locator('[aria-invalid]').count()).toBe(0);
     await expect(page.locator('#error-summary')).toBeHidden();
+  });
+});
+
+test.describe('clinic: Safari VoiceOver invalid-data semantics', () => {
+  test('required and invalid are exposed on textboxes and one named radiogroup, not on individual radios', async ({ page }) => {
+    await page.goto(CLINIC);
+    await expect(page.locator('#init-note')).toBeHidden(); // initialization finished
+    const invalid = page.locator('[aria-invalid="true"]');
+    const name = page.getByRole('textbox', { name: 'Full name' });
+    const email = page.getByRole('textbox', { name: 'Email address' });
+    const group = page.getByRole('radiogroup', { name: 'Appointment times at 09:30' });
+    const radios = page.getByRole('radio');
+
+    // No native required attribute anywhere in the booking form or on its (non-form-owned) radios.
+    expect(await page.locator('#booking-form [required], input[type="radio"][required]').count()).toBe(0);
+    // Required is exposed through ARIA on the textboxes and the radiogroup, not on each radio.
+    await expect(name).toHaveAttribute('aria-required', 'true');
+    await expect(email).toHaveAttribute('aria-required', 'true');
+    await expect(group).toHaveCount(1);
+    await expect(group).toHaveAttribute('aria-required', 'true');
+    await expect(radios).toHaveCount(2);
+    expect(await page.locator('input[type="radio"][aria-required], input[type="radio"][aria-invalid]').count()).toBe(0);
+
+    // Exactly zero invalid elements before any submit.
+    await expect(invalid).toHaveCount(0);
+
+    // Empty submit: the summary is reached, then exactly three invalid elements.
+    await page.getByRole('button', { name: 'Review booking' }).click();
+    await expect(page.getByRole('heading', { name: 'There are 3 problems with your booking' })).toBeFocused();
+    await expect(invalid).toHaveCount(3);
+    await expect(name).toHaveAttribute('aria-invalid', 'true');
+    await expect(email).toHaveAttribute('aria-invalid', 'true');
+    await expect(group).toHaveAttribute('aria-invalid', 'true');
+    expect(await page.locator('input[type="radio"][aria-invalid]').count()).toBe(0);
+    await expect(group).toHaveAccessibleDescription('Error: Choose an appointment time.');
+
+    // Valid entries and resubmission: the review is reached and nothing is invalid.
+    await fillValid(page);
+    await page.getByRole('button', { name: 'Review booking' }).click();
+    await expect(page.getByRole('heading', { name: 'Review your booking' })).toBeFocused();
+    await expect(page.locator('#error-summary')).toBeHidden();
+    await expect(invalid).toHaveCount(0);
   });
 });
 
@@ -369,7 +415,8 @@ test.describe('clinic: Ghost Mode (opt-in, intentionally broken demo)', () => {
     // The doctor is only visual and sits outside the label.
     await expect(page.locator('.ghost-doctor:visible')).toHaveText(['Dr. Kim', 'Dr. Park']);
     // No ARIA is used to mask or alias the names.
-    expect(await page.locator('form [aria-label], form [aria-labelledby], form [role]').count()).toBe(0);
+    // Only the slot group carries role and legend naming (radiogroup); no control name is overridden.
+    expect(await page.locator('form [aria-label], form [aria-labelledby], form [role]').evaluateAll((els) => els.map((e) => e.id))).toEqual(['slot-group']);
   });
 
   test('toggle off restores names and keeps the selection; round trip is stable', async ({ page }) => {
@@ -383,8 +430,8 @@ test.describe('clinic: Ghost Mode (opt-in, intentionally broken demo)', () => {
       await expect(page.getByRole('radio', { name: '09:30 with Dr. Park' })).toBeChecked();
     }
     await expect(page.locator('.ghost-doctor:visible')).toHaveCount(0);
-    await expect(page.getByRole('group', { name: 'Appointment times at 09:30' })).toMatchAriaSnapshot(`
-      - group "Appointment times at 09:30":
+    await expect(page.getByRole('radiogroup', { name: 'Appointment times at 09:30' })).toMatchAriaSnapshot(`
+      - radiogroup "Appointment times at 09:30":
         - radio "09:30 with Dr. Kim"
         - radio "09:30 with Dr. Park" [checked]
     `);
@@ -413,9 +460,9 @@ test.describe('clinic: Ghost Mode (opt-in, intentionally broken demo)', () => {
     await page.goto(CLINIC);
     await page.getByRole('button', { name: 'Review booking' }).click();
     await toggle(page).check();
-    await expect(page.getByRole('radio', { name: '09:30', exact: true }).first()).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByRole('radiogroup', { name: 'Appointment times at 09:30' })).toHaveAttribute('aria-invalid', 'true');
     await toggle(page).uncheck();
-    await expect(page.getByRole('radio', { name: '09:30 with Dr. Kim' })).toHaveAccessibleDescription('Error: Choose an appointment time.');
+    await expect(page.getByRole('radiogroup', { name: 'Appointment times at 09:30' })).toHaveAccessibleDescription('Error: Choose an appointment time.');
   });
 });
 
@@ -451,6 +498,17 @@ test.describe('clinic: Ghost X-ray', () => {
     await expect(page.locator('[data-xray-state]')).toContainText('description: Error: Enter your full name');
   });
 
+  test('X-ray reports a radio as required and the group, not the radio, as invalid', async ({ page }) => {
+    await page.goto(CLINIC);
+    await page.getByRole('button', { name: 'Review booking' }).click();
+    await page.getByRole('link', { name: 'Choose an appointment time.' }).click();
+    await expect(page.getByRole('radio', { name: '09:30 with Dr. Kim' })).toBeFocused();
+    const state = page.locator('[data-xray-state]');
+    await expect(state).toContainText('required');
+    await expect(state).toContainText('group invalid');
+    await expect(state).toContainText('group description: Error: Choose an appointment time.');
+    await expect(state).not.toHaveText(/(^|, )invalid/);
+  });
   test('in Ghost Mode the X-ray exposes the ambiguous (identical) names', async ({ page }) => {
     await page.goto(CLINIC);
     await page.getByRole('checkbox', { name: 'Enable Ghost Mode' }).check();

@@ -101,7 +101,7 @@ For each important control, the tests assert an accessible **role**, **name**, *
 Examples of what the contract fixes:
 
 - Clinic, default mode: the 09:30 appointments are two native radios in a `fieldset` whose legend is "Appointment times at 09:30". Their names are "09:30 with Dr. Kim" then "09:30 with Dr. Park", in that DOM order. Names come from native labels, with no `aria-label` or `role` overrides.
-- Clinic errors: an error summary receives focus; each invalid field has `aria-invalid="true"` and an `aria-describedby` that points to its visible error text. Valid fields have neither.
+- Clinic errors: an error summary receives focus; each failing field (name, email, and the appointment radiogroup) has `aria-invalid="true"` and an `aria-describedby` that points to its visible error text. Valid fields have neither. Required is `aria-required="true"` on the textboxes and the radiogroup, not on individual radios.
 - Quiz: the hint is a native `button` named "Hint" with `aria-expanded` and `aria-controls`. Progress is a native `progress` named "Quiz progress: question N of T". Feedback goes to an always-present `<output>`.
 - Everywhere: native controls, tab order equal to DOM order, no focus trap, and every button has an opaque background.
 

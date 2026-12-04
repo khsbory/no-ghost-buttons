@@ -7,6 +7,7 @@ const $ = (id) => document.getElementById(id);
 const form = $('booking-form');
 const fields = { name: $('name'), email: $('email') };
 const radios = SLOTS.map((s) => $(`slot-${s.id}`));
+const slotGroup = $('slot-group');
 const errorEls = { name: $('name-error'), email: $('email-error'), slot: $('slot-error') };
 const views = { form: $('view-form'), review: $('view-review'), done: $('view-done') };
 const summary = $('error-summary');
@@ -45,7 +46,7 @@ function setInvalid(el, errorEl) {
 }
 
 function clearErrors() {
-  for (const el of [...Object.values(fields), ...radios]) {
+  for (const el of [...Object.values(fields), slotGroup]) {
     el.removeAttribute('aria-invalid');
     el.removeAttribute('aria-describedby');
   }
@@ -64,8 +65,7 @@ function renderErrors(errors) {
   for (const key of keys) {
     errorEls[key].textContent = `Error: ${errors[key]}`;
     errorEls[key].hidden = false;
-    if (key === 'slot') radios.forEach((r) => setInvalid(r, errorEls.slot));
-    else setInvalid(fields[key], errorEls[key]);
+    setInvalid(key === 'slot' ? slotGroup : fields[key], errorEls[key]);
     const link = h('a', { href: `#${targets[key].id}`, text: errors[key] });
     link.addEventListener('click', (e) => {
       e.preventDefault();

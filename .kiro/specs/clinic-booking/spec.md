@@ -3,9 +3,9 @@
 Entry: `apps/clinic-booking/index.html`. Reuses `template/` (CSS, `initPage`, Ghost X-ray). Fictional data only. No backend, no storage, no real submission.
 
 ## Requirements
-1. Fields: full name (text), email address (email), appointment (native `fieldset` with legend "Appointment times at 09:30" and exactly two native radios).
+1. Fields: full name (text), email address (email), appointment (native `fieldset` with legend "Appointment times at 09:30", `role="radiogroup"` named by that legend, and exactly two native radios).
 2. Radio names include time AND doctor: "09:30 with Dr. Kim", then "09:30 with Dr. Park". Names come from native labels. No `aria-label`, `aria-labelledby` or `role` overrides in default mode.
-3. Submit ("Review booking") validates. Invalid: an error summary appears and receives focus, each invalid field has `aria-invalid="true"` and `aria-describedby` pointing at its visible error text. Valid fields have neither attribute.
+3. Submit ("Review booking") validates. Invalid: an error summary appears and receives focus, each failing field has `aria-invalid="true"` and `aria-describedby` pointing at its visible error text. The appointment error is on the radiogroup, not on the individual radios. Valid fields have neither attribute. Required is `aria-required="true"` on the two textboxes and the radiogroup; there is no native `required` (the form is `novalidate`).
 4. Valid: a review step shows name, email and appointment in a summary list. Focus moves to the review heading. Each row has an edit button with a unique name ("Edit name", "Edit email", "Edit appointment") that returns to the form with values kept and focuses that field.
 5. "Confirm booking (demo)" shows a confirmation heading (focused) stating that nothing was sent or stored. "Start a new booking" returns to an empty form.
 6. No real submission: no form `action`, no network request other than static GETs, no storage.

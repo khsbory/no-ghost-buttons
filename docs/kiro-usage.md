@@ -81,4 +81,6 @@ You do not need raw session logs to do any of this. Raw session logs are git-ign
 
 ## What is not claimed
 
-No real screen-reader (VoiceOver, NVDA, JAWS, TalkBack) testing, no human QA or usability study, no demo recording, no hosted deployment, and no submission or publication of this entry is claimed or evidenced in this repository. Test results above are from local runs only.
+A supervisor's external recording of the fictional booking form in Safari with VoiceOver (Alex voice) on a company Mac, which is not shipped in this repository, showed untouched required controls read as "Required. Invalid data", which browser-only automated checks had not exposed, so we removed native `required`, used `aria-required` on the two textboxes and the named radiogroup, kept the JavaScript validation and set invalid only after an actual failed submission; local Chromium tests and Playwright WebKit verified that state change (0/3/0), but the corrected speech has not yet been tested and no local result verifies it.
+
+No screen-reader (VoiceOver, NVDA, JAWS, TalkBack) testing or recording by this project, no human QA or usability study, no demo recording, no hosted deployment, and no submission or publication of this entry is claimed or evidenced in this repository, and the external recording above is not evidence of fixed speech. Test results above are from local runs only.

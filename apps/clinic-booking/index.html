@@ -39,22 +39,22 @@
       <p>All fields are required.</p>
       <div class="field">
         <label for="name">Full name</label>
-        <input id="name" type="text" autocomplete="off" required disabled>
+        <input id="name" type="text" autocomplete="off" aria-required="true" disabled>
         <p id="name-error" class="error-text" hidden></p>
       </div>
       <div class="field">
         <label for="email">Email address</label>
-        <input id="email" type="email" autocomplete="off" spellcheck="false" required disabled>
+        <input id="email" type="email" autocomplete="off" spellcheck="false" aria-required="true" disabled>
         <p id="email-error" class="error-text" hidden></p>
       </div>
-      <fieldset id="slot-group">
-        <legend>Appointment times at 09:30</legend>
+      <fieldset id="slot-group" role="radiogroup" aria-required="true" aria-labelledby="slot-legend">
+        <legend id="slot-legend">Appointment times at 09:30</legend>
         <div class="slot">
-          <label><input type="radio" name="slot" form="no-form" id="slot-kim-0930" value="kim-0930" required disabled> <span class="slot-text">09:30 with Dr. Kim</span></label>
+          <label><input type="radio" name="slot" form="no-form" id="slot-kim-0930" value="kim-0930" disabled> <span class="slot-text">09:30 with Dr. Kim</span></label>
           <span class="ghost-doctor" hidden>Dr. Kim</span>
         </div>
         <div class="slot">
-          <label><input type="radio" name="slot" form="no-form" id="slot-park-0930" value="park-0930" required disabled> <span class="slot-text">09:30 with Dr. Park</span></label>
+          <label><input type="radio" name="slot" form="no-form" id="slot-park-0930" value="park-0930" disabled> <span class="slot-text">09:30 with Dr. Park</span></label>
           <span class="ghost-doctor" hidden>Dr. Park</span>
         </div>
         <p id="slot-error" class="error-text" hidden></p>
