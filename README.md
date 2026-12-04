@@ -8,8 +8,23 @@ No Ghost Buttons is a small accessibility skeleton and two demo apps built on it
 
 Everything is static HTML, CSS and JavaScript modules. There is no backend, no storage, no third-party assets, and all clinic and doctor data is fictional.
 
+## Try the shared skeleton in two apps
+
+1. Run `npm install`, then `npm run serve`, and open the printed address (`http://127.0.0.1:4173/`).
+2. From the portal, open **Clinic Booking**. Choose one of the two clearly named 09:30 doctors ("09:30 with Dr. Kim" or "09:30 with Dr. Park"). Optionally, compare the intentional **Ghost Mode** checkbox, which gives both radios the same name "09:30" on purpose.
+3. Go back to the portal and open **Haunted Quiz**. Use **Hint** and **Check answer**, and inspect three things: the state of the Hint button (`aria-expanded`), the answer feedback, and the heading that receives focus for the next question.
+
+Both apps are built on the same common template. Source:
+
+- [`apps/clinic-booking/`](apps/clinic-booking/)
+- [`apps/haunted-quiz/`](apps/haunted-quiz/)
+- [`template/`](template/) (shared CSS, page conventions, name computation and the Ghost X-ray)
+
+The Ghost X-ray footer is a visual aid. It prints the focused element's name, role and state as text for sighted readers. It is not speech and not a screen reader.
+
 ## Contents
 
+- [Try the shared skeleton in two apps](#try-the-shared-skeleton-in-two-apps)
 - [The two apps and the shared skeleton](#the-two-apps-and-the-shared-skeleton)
 - [Run locally](#run-locally)
 - [Native Kiro ghost report](#native-kiro-ghost-report)
@@ -62,7 +77,7 @@ Open the printed address from `npm run serve`. Opening the files directly from d
 - `127.0.0.1:4173`: the repository root (source layout).
 - `127.0.0.1:4174`: a freshly built `dist/` mounted under `/kiroween2026/`, to show the build works under a project subpath.
 
-On the committed tree (`3ee86b1`), `npm test` ran in this documentation session and reported `100 passed (54.3s)`. The same count is in the committed `kiro-logs/stage4-final-report.txt`.
+Two counts appear in this repository, and they come from different commits. The historical count is 100 passed on `3ee86b1`, which `npm test` reported (`100 passed (54.3s)`) in an earlier documentation session and which is also recorded in the committed `kiro-logs/stage4-final-report.txt`. The app is now frozen at `92e069c`, where the suite has 102 tests. The recorded fresh run on the frozen tree is 102 passed, 0 failed (see [`kiro-logs/m4-hook-loop-evidence.json`](kiro-logs/m4-hook-loop-evidence.json)). This documentation session did not re-run the suite.
 
 ### Static build
 
@@ -92,7 +107,7 @@ Engine versions were not uniform. The raw log of the first trial (`m1-slot-sessi
 
 **Manual editor saves do not trigger the tested CLI behavior.** Saving a file yourself in an editor was not verified to run this hook, and nothing here claims it does. To run the report yourself at any time, use `npm run ghost-report`.
 
-The evidence for the trigger test was a raw Kiro session log and a private local note. Neither is committed (see [Audit Kiro's role](docs/kiro-usage.md#how-to-reproduce-or-audit-kiros-role)). The committed repository contains the hook definition, the script, and the report from the final full run (`kiro-logs/stage4-final-report.txt`: exit 0, 100 passed, 0 failed). You can repeat the trigger test as described in `docs/kiro-usage.md`.
+The evidence for the trigger test was a raw Kiro session log and a private local note. Neither is committed (see [Audit Kiro's role](docs/kiro-usage.md#how-to-reproduce-or-audit-kiros-role)). The committed repository contains the hook definition, the script, and the report from the historical full run on `3ee86b1` (`kiro-logs/stage4-final-report.txt`: exit 0, 100 passed, 0 failed). A later hook loop on the frozen commit is summarized in [`docs/kiro-usage.md`](docs/kiro-usage.md#ghost-auditor-and-the-fix-loop). You can repeat the trigger test as described in `docs/kiro-usage.md`.
 
 ## Accessibility contract
 
@@ -119,7 +134,9 @@ Role, name and order are checked with Playwright `toMatchAriaSnapshot` and `getB
 
 ### Real screen reader evidence
 
-No real VoiceOver, NVDA, JAWS or TalkBack session is included in this repository, and none is claimed. Until someone runs one and records it, the contract above is the strongest accessibility statement this project makes.
+A supervisor's external recording of the fictional booking form in Safari with VoiceOver, made on a company Mac with a prerelease version, showed untouched required controls read as "Required. Invalid data". Browser-only automated checks had not exposed that. In response, native `required` was removed, `aria-required` is used on the two textboxes and the named radiogroup, JavaScript validation is kept, and invalid is set only after an actual failed submission. Local Chromium tests and Playwright WebKit verified that state change. The corrected speech has not been tested, and no local result verifies it.
+
+That recording was reviewed but is not committed to this repository, and it is not evidence of fixed speech. No screen-reader result from this project (VoiceOver, NVDA, JAWS or TalkBack) is committed or claimed. Until someone runs one on the corrected build and records it, the contract above is the strongest accessibility statement this project makes.
 
 ## Ghost Mode and the baseline
 
@@ -127,7 +144,7 @@ These are two different things and should not be confused.
 
 **Ghost Mode is an intentional, opt-in demo.** In the clinic app, the native checkbox "Enable Ghost Mode" deliberately breaks the two 09:30 choices: both radios get the accessible name "09:30", and the doctor appears only visually outside the label. The page banner says it is intentionally demonstrated and not a natural baseline. Turning it off restores the names and keeps the selection. Keyboard use is never trapped, and no ARIA is used to mask the problem. Tests assert that the labels collide by design, and the Ghost X-ray shows the identical names. Ghost Mode is a constructed example. It is not a measurement of what an AI tool produces by default.
 
-**The baseline is separate and was generated independently.** Commit `8ab6624` (branch `ghost/baseline`, "Record unsteered Kiro demos as comparison baseline") contains two single-file apps, `apps/clinic-booking/index.html` and `apps/haunted-quiz/index.html`, that were recorded as unsteered Kiro output. Chronologically it came after the first trial (`caa9794`, 13:22) and the hook (`52d21ab`, 13:27) and before the full steered apps (`4bcfec2`) and evidence (`3ee86b1`). It is an independent orphan commit at 13:30 and is **not** in `main`'s history. Viewers need the `ghost/baseline` ref (or a fetched branch of that name). That ref currently exists only in the local repository and must be included separately if the repository is published later. Its Ghost Mode counterpart in the final clinic app is a separate, specified demo (see `.kiro/specs/clinic-booking/spec.md`, item 7), not a result taken from the baseline.
+**The baseline is separate and was generated independently.** Commit `8ab6624` (branch `ghost/baseline`, "Record unsteered Kiro demos as comparison baseline") contains two single-file apps, `apps/clinic-booking/index.html` and `apps/haunted-quiz/index.html`, that were recorded as unsteered Kiro output. Chronologically it came after the first trial (`caa9794`, 13:22) and the hook (`52d21ab`, 13:27) and before the full steered apps (`4bcfec2`) and evidence (`3ee86b1`). It is an independent orphan commit at 13:30 and is **not** in `main`'s history. Viewers need the `ghost/baseline` ref (or a fetched branch of that name). It is an independent named ref that is not in `main`. This documentation does not claim it is public. Its Ghost Mode counterpart in the final clinic app is a separate, specified demo (see `.kiro/specs/clinic-booking/spec.md`, item 7), not a result taken from the baseline.
 
 What the committed baseline source shows, by reading it:
 
@@ -160,7 +177,7 @@ The accessible name computation in `template/a11y-name.js` follows the public W3
 
 ## Not claimed
 
-This repository does not claim, and no file here verifies: real screen-reader testing, usability testing, a hosted deployment, a published or submitted entry, a demo recording, or manual-save hook behavior. No remote action was taken by these documents.
+This repository does not claim, and no file here verifies: corrected screen-reader speech (the external recording described above is not committed), a committed screen-reader result from this project, usability testing, a hosted deployment, a published or submitted entry, a demo recording, or manual-save hook behavior. No remote action was taken by these documents.
 
 ## License
 

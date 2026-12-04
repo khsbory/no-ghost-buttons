@@ -1,0 +1,119 @@
+{
+  "scope": "Isolated intentionally injected Hint regression, not the unsteered baseline. Hook reports only; Kiro restores code. Raw traces stay private.",
+  "frozen_commit": "92e069cd90b04c71b2f5081c34acde7724226191",
+  "red": {
+    "generatedAt": "2026-12-04T06:47:59.317Z",
+    "exitCode": 1,
+    "passed": 98,
+    "failed": 4,
+    "sha256": "6fc9cde74b6133aa0ad01805f3d1f4e4869fea2ba736915fd3bf67f9a5ab0279"
+  },
+  "redTest": "tests/quiz.spec.js:83:3 — hint button toggles aria-expanded and the controlled text",
+  "firstRedAttempt": {
+    "generatedAt": "2026-12-04T06:45:21.608Z",
+    "exitCode": 1,
+    "passed": 0,
+    "failed": 0,
+    "sha256": "7cf1892e068276018f322d8cec9d024cff4cea4d224afcd0173fa9780c35e882",
+    "timeout": true,
+    "statusLinesObserved": 4
+  },
+  "auditor": {
+    "log": "m4-hook-auditor.jsonl",
+    "sha256": "d5999ebf8bae3e8a9ee7ffcac127594ef7fb37d8a419f8a52d35080ffc6c6414",
+    "status": "success",
+    "tool_calls": [
+      {
+        "title": "Read File",
+        "kind": "read"
+      },
+      {
+        "title": "Read File",
+        "kind": "read"
+      }
+    ],
+    "hintSeverity": 1,
+    "hintLabel": "serious",
+    "findings": 1,
+    "mutatingToolCalls": 0
+  },
+  "cleanAuditor": {
+    "log": "m4-auditor-green.jsonl",
+    "sha256": "d9a26f45ee8ee784da2d586d56db495de6de4b5d64ae3c2827ae2bb84c171dbe",
+    "status": "success",
+    "tool_calls": [
+      {
+        "title": "Read File",
+        "kind": "read"
+      },
+      {
+        "title": "Read File",
+        "kind": "read"
+      }
+    ],
+    "findings": 0,
+    "mutatingToolCalls": 0
+  },
+  "green": {
+    "generatedAt": "2026-12-04T06:51:41.053Z",
+    "exitCode": 0,
+    "passed": 102,
+    "failed": 0,
+    "sha256": "be712633db12582919977cf162fcb71b00d310aaf6b1e29d98d00663618ff95b"
+  },
+  "sessions": {
+    "inject": {
+      "log": "m4-hook-inject.jsonl",
+      "sha256": "ad19a7c4b6bcd66515b5d4b483a7f009dfebbc07f2617ca2e6dc0f37778143a7",
+      "status": "success",
+      "tool_calls": [
+        {
+          "title": "Read File",
+          "kind": "read"
+        },
+        {
+          "title": "Write File",
+          "kind": "edit"
+        }
+      ]
+    },
+    "retry": {
+      "log": "m4-hook-red-retry.jsonl",
+      "sha256": "c6611cc9a76277d201200259c56264fa177a8e53638193ff980ffa20bad3f77b",
+      "status": "success",
+      "tool_calls": [
+        {
+          "title": "Read File",
+          "kind": "read"
+        },
+        {
+          "title": "Replace in File",
+          "kind": "edit"
+        }
+      ],
+      "unexecuted_shell_attempts": 1
+    },
+    "repair": {
+      "log": "m4-hook-repair.jsonl",
+      "sha256": "a853ef4cb5a01832db2d5744f8f573f81f69a47de57b4e970dcc8808c98df834",
+      "status": "success",
+      "tool_calls": [
+        {
+          "title": "Read File",
+          "kind": "read"
+        },
+        {
+          "title": "Read File",
+          "kind": "read"
+        },
+        {
+          "title": "Replace in File",
+          "kind": "edit"
+        }
+      ],
+      "unexecuted_shell_attempts": 1
+    }
+  },
+  "restoredDiffClean": true,
+  "restoredGitBlobSha256": "addc993ee205e21880a6528e33b6dc1d6e3678fad895d5aa9b8baa58631869fb"
+}
