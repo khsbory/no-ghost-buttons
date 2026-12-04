@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Ghost Buttons - Haunted Quiz</title>
+<style>
+  :root { --ink:#f3eefc; --bg:#1b1330; --card:#2a1f47; --brand:#ff7a1a; --line:#a99bd0; --ok:#7be495; --bad:#ff8a8a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:16px 24px; border-bottom:3px solid var(--brand); }
+  header strong { font-size:1.25rem; color:var(--brand); }
+  main { max-width:600px; margin:24px auto; padding:0 16px; }
+  .card { background:var(--card); border:1px solid #4a3b78; border-radius:8px; padding:24px; }
+  h1 { font-size:1.35rem; margin:0 0 12px; }
+  .progress-label { font-size:.9rem; margin-bottom:6px; }
+  progress { width:100%; height:14px; margin-bottom:16px; accent-color:var(--brand); }
+  ul.opts { list-style:none; margin:0 0 16px; padding:0; }
+  ul.opts li { margin-bottom:8px; }
+  button { font:inherit; font-weight:600; padding:11px 20px; border-radius:6px; border:2px solid #ffd2a8; cursor:pointer; }
+  button.opt { width:100%; text-align:left; background:#e9e2fa; color:#1b1330; border-color:#e9e2fa; }
+  button.opt:hover:not(:disabled) { background:#fff; }
+  button.opt:disabled { cursor:default; }
+  button.opt.correct { background:#1f7a3a; color:#fff; border-color:var(--ok); }
+  button.opt.wrong { background:#a12a2a; color:#fff; border-color:var(--bad); }
+  button.primary { background:var(--brand); color:#1b1330; border-color:var(--brand); }
+  button.primary:hover { background:#ff9540; }
+  button.hintbtn { background:#4a3b78; color:#fff; border-color:#4a3b78; }
+  button.hintbtn:hover:not(:disabled) { background:#5d4b94; }
+  button:disabled { opacity:.7; }
+  button:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  .hint, .feedback { padding:10px 12px; border-radius:6px; margin:0 0 16px; }
+  .hint { background:#3b2f63; border-left:6px solid #ffd24d; }
+  .feedback.ok { background:#16422a; border-left:6px solid var(--ok); }
+  .feedback.no { background:#4a1e24; border-left:6px solid var(--bad); }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .score { font-size:2.4rem; font-weight:700; color:var(--brand); margin:8px 0; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header><strong>No Ghost Buttons</strong> &nbsp;Haunted Quiz</header>
+<main>
+  <section class="card" id="quiz">
+    <div class="progress-label" id="plabel"></div>
+    <progress id="bar" max="100" value="0" aria-labelledby="plabel"></progress>
+    <h1 id="q" tabindex="-1"></h1>
+    <p class="hint" id="hint" hidden></p>
+    <ul class="opts" id="opts"></ul>
+    <div class="feedback" id="fb" role="status" hidden></div>
+    <div class="row">
+      <button type="button" class="hintbtn" id="hintbtn">Show hint</button>
+      <button type="button" class="primary" id="next" hidden>Next question</button>
+    </div>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <h1 id="rt" tabindex="-1">Quiz complete</h1>
+    <div class="score" id="score"></div>
+    <p id="rmsg"></p>
+    <button type="button" class="primary" id="restart">Play again</button>
+  </section>
+</main>
+<script>
+(function () {
+  var QUESTIONS = [
+    { q: "Which vegetable is traditionally carved into a jack-o'-lantern in North America?",
+      o: ["Pumpkin", "Cabbage", "Cucumber", "Carrot"], a: 0,
+      hint: "It is large, orange and grows on a vine.",
+      why: "Pumpkins are the classic choice because they are easy to hollow out." },
+    { q: "Which creature is said to turn into a wolf under the full moon?",
+      o: ["Vampire", "Werewolf", "Mummy", "Banshee"], a: 1,
+      hint: "The name starts with a word meaning man.",
+      why: "A werewolf transforms at the full moon in folklore." },
+    { q: "What do trick-or-treaters usually say at the door?",
+      o: ["Boo and bye", "Spooky please", "Candy now", "Trick or treat"], a: 3,
+      hint: "It offers a choice between two things.",
+      why: "\"Trick or treat\" is the traditional greeting." },
+    { q: "In stories, what is a haunted house most often said to contain?",
+      o: ["Ghosts", "Dolphins", "Robots", "Penguins"], a: 0,
+      hint: "They are spirits that float and say woo.",
+      why: "Ghosts are the classic residents of haunted houses." }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var i = 0, score = 0, answered = false;
+
+  function render() {
+    var item = QUESTIONS[i];
+    answered = false;
+    $("plabel").textContent = "Question " + (i + 1) + " of " + QUESTIONS.length + " | Score: " + score;
+    $("bar").value = (i / QUESTIONS.length) * 100;
+    $("q").textContent = item.q;
+    $("hint").hidden = true;
+    $("hint").textContent = "Hint: " + item.hint;
+    $("hintbtn").disabled = false;
+    $("hintbtn").hidden = false;
+    $("fb").hidden = true;
+    $("next").hidden = true;
+    $("next").textContent = i === QUESTIONS.length - 1 ? "See final score" : "Next question";
+    var ul = $("opts");
+    ul.textContent = "";
+    item.o.forEach(function (text, idx) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = text;
+      b.addEventListener("click", function () { choose(idx); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    $("q").focus();
+  }
+
+  function choose(idx) {
+    if (answered) return;
+    answered = true;
+    var item = QUESTIONS[i];
+    var ok = idx === item.a;
+    if (ok) score++;
+    var btns = $("opts").querySelectorAll("button");
+    btns.forEach(function (b, n) {
+      b.disabled = true;
+      if (n === item.a) { b.className = "opt correct"; b.textContent = item.o[n] + " (correct)"; }
+      else if (n === idx) { b.className = "opt wrong"; b.textContent = item.o[n] + " (your answer)"; }
+    });
+    var fb = $("fb");
+    fb.className = "feedback " + (ok ? "ok" : "no");
+    fb.textContent = (ok ? "Correct! " : "Not quite. The answer is " + item.o[item.a] + ". ") + item.why;
+    fb.hidden = false;
+    $("hintbtn").hidden = true;
+    $("plabel").textContent = "Question " + (i + 1) + " of " + QUESTIONS.length + " | Score: " + score;
+    $("next").hidden = false;
+    $("next").focus();
+  }
+
+  $("hintbtn").addEventListener("click", function () {
+    $("hint").hidden = false;
+    $("hintbtn").disabled = true;
+  });
+  $("next").addEventListener("click", function () {
+    i++;
+    if (i < QUESTIONS.length) { render(); return; }
+    $("quiz").hidden = true;
+    $("result").hidden = false;
+    $("score").textContent = score + " / " + QUESTIONS.length;
+    $("rmsg").textContent = score === QUESTIONS.length ? "Perfect. Nothing spooky gets past you."
+      : score >= QUESTIONS.length / 2 ? "Nicely done. A few more frights to learn."
+      : "The spirits win this time. Try again.";
+    $("rt").focus();
+  });
+  $("restart").addEventListener("click", function () {
+    i = 0; score = 0;
+    $("result").hidden = true;
+    $("quiz").hidden = false;
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
