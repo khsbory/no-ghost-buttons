@@ -1,0 +1,170 @@
+{
+  "config": {
+    "argv": [
+      "<tool-home>\\scoop\\apps\\nodejs\\current\\node.exe",
+      "<repo>\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--reporter=list,json"
+    ],
+    "configFile": "<repo>\\playwright.config.js",
+    "rootDir": "<repo>/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<repo>/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "<repo>/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<repo>\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "<repo>\\tests",
+        "snapshotDir": "<repo>\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 11,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "slots.spec.js",
+      "file": "slots.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "09:30 slots: two distinguishable native choices in order",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5353,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio')\u001b[22m\n\u001b[2m    13 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio')\u001b[22m\n\u001b[2m    13 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n    at <repo>\\tests\\slots.spec.js:12:24",
+                    "location": {
+                      "file": "<repo>\\tests\\slots.spec.js",
+                      "column": 24,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m\n \u001b[90m 11 |\u001b[39m   \u001b[36mconst\u001b[39m radios \u001b[33m=\u001b[39m group\u001b[33m.\u001b[39mgetByRole(\u001b[32m'radio'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m   \u001b[36mawait\u001b[39m expect(radios)\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m   \u001b[36mconst\u001b[39m names \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m radios\u001b[33m.\u001b[39mevaluateAll((els) \u001b[33m=>\u001b[39m\n \u001b[90m 14 |\u001b[39m     els\u001b[33m.\u001b[39mmap((e) \u001b[33m=>\u001b[39m e\u001b[33m.\u001b[39mlabels\u001b[33m?.\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m?.\u001b[39mtextContent\u001b[33m?.\u001b[39mtrim()))\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m   expect(\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(names)\u001b[33m.\u001b[39msize)\u001b[33m.\u001b[39mtoBe(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<repo>\\tests\\slots.spec.js",
+                        "column": 24,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio')\u001b[22m\n\u001b[2m    13 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n\n  10 |\n  11 |   const radios = group.getByRole('radio');\n> 12 |   await expect(radios).toHaveCount(2);\n     |                        ^\n  13 |   const names = await radios.evaluateAll((els) =>\n  14 |     els.map((e) => e.labels?.[0]?.textContent?.trim()));\n  15 |   expect(new Set(names).size).toBe(2);\n    at <repo>\\tests\\slots.spec.js:12:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T04:17:39.480Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<repo>\\test-results\\slots-09-30-slots-two-dist-00565-ble-native-choices-in-order\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<repo>\\tests\\slots.spec.js",
+                    "column": 24,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "89a8a5a3a4fecc1d19c2-2a8e1e7865b70797d150",
+          "file": "slots.spec.js",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T04:17:38.587Z",
+    "duration": 6987.262,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

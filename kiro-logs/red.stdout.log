@@ -1,0 +1,37 @@
+
+Running 1 test using 1 worker
+
+(node:68356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\slots.spec.js:7:1 ??09:30 slots: two distinguishable native choices in order (5.4s)
+
+
+  1) tests\slots.spec.js:7:1 ??09:30 slots: two distinguishable native choices in order ????????????
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio')
+    Expected: 2
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio') with timeout 5000ms
+      - waiting for getByRole('group', { name: 'Appointment times at 09:30' }).getByRole('radio')
+        13 횞 locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      10 |
+      11 |   const radios = group.getByRole('radio');
+    > 12 |   await expect(radios).toHaveCount(2);
+         |                        ^
+      13 |   const names = await radios.evaluateAll((els) =>
+      14 |     els.map((e) => e.labels?.[0]?.textContent?.trim()));
+      15 |   expect(new Set(names).size).toBe(2);
+        at <repo>\tests\slots.spec.js:12:24
+
+    Error Context: test-results\slots-09-30-slots-two-dist-00565-ble-native-choices-in-order\error-context.md
+
+  1 failed
+    tests\slots.spec.js:7:1 ??09:30 slots: two distinguishable native choices in order ?????????????
