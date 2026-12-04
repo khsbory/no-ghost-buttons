@@ -14,3 +14,6 @@ progress-*.json
 kiro-logs/ghost-report.*
 kiro-logs/*.jsonl
 kiro-logs/*.stderr.log
+
+# generated static build
+dist/

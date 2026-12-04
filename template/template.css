@@ -1,0 +1,355 @@
+/* No Ghost Buttons: shared styles for the portal, template and both demos.
+   Conventions:
+   - Every button has a solid, opaque fill and a visible label (no "ghost" outline-only buttons).
+   - Focus is always visible, never removed, and never covered by sticky/fixed layers.
+   - Colors are text-first: status never relies on color alone. */
+
+:root {
+  --ngb-bg: #faf7ff;
+  --ngb-surface: #ffffff;
+  --ngb-text: #1c1530;
+  --ngb-muted: #4a4560;
+  --ngb-brand: #4b2a7b;
+  --ngb-brand-text: #ffffff;
+  --ngb-brand-dark: #34195a;
+  --ngb-border: #6b6485;
+  --ngb-error: #a10b2d;
+  --ngb-ok: #0b5d2a;
+  --ngb-warn-bg: #fff3d6;
+  --ngb-focus: #1c1530;
+  --ngb-focus-halo: #ffbf47;
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ngb-bg);
+  color: var(--ngb-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Skip link: first in DOM and tab order, visible when focused. */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  background: var(--ngb-brand);
+  color: var(--ngb-brand-text);
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  z-index: 10;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.site-header {
+  background: var(--ngb-surface);
+  border-bottom: 2px solid var(--ngb-brand);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ngb-brand);
+}
+.site-header ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+main:focus {
+  outline: none; /* main is only a programmatic skip-link target; focus is shown by scroll position */
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+h2 {
+  font-size: 1.35rem;
+  margin: 1.25rem 0 0.5rem;
+}
+[tabindex="-1"]:focus {
+  outline: 3px solid var(--ngb-focus);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 7px var(--ngb-focus-halo);
+}
+
+a {
+  color: var(--ngb-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+a:hover {
+  color: var(--ngb-brand-dark);
+}
+
+/* One visible focus style for every interactive control. */
+:focus-visible {
+  outline: 3px solid var(--ngb-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--ngb-focus-halo);
+}
+
+/* Buttons: solid fill, border, readable label. Never transparent. */
+button,
+.button {
+  font: inherit;
+  font-weight: 600;
+  background: var(--ngb-brand);
+  color: var(--ngb-brand-text);
+  border: 2px solid var(--ngb-brand-dark);
+  border-radius: 0.375rem;
+  padding: 0.55rem 1.1rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--ngb-brand-dark);
+}
+button:disabled {
+  background: #d9d4e6;
+  color: #3b3552;
+  border-color: #6b6485;
+  cursor: not-allowed;
+}
+/* Secondary buttons are still solid: only the fill color differs. */
+button.secondary {
+  background: #e7defa;
+  color: var(--ngb-brand-dark);
+  border-color: var(--ngb-brand);
+}
+button.secondary:hover {
+  background: #d6c8f2;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Forms */
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.field {
+  margin-bottom: 1rem;
+}
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 2px solid var(--ngb-border);
+  border-radius: 0.375rem;
+  background: var(--ngb-surface);
+  color: var(--ngb-text);
+}
+input[aria-invalid="true"] {
+  border-color: var(--ngb-error);
+  border-width: 3px;
+}
+fieldset {
+  border: 2px solid var(--ngb-border);
+  border-radius: 0.375rem;
+  padding: 0.75rem 1rem 1rem;
+  margin: 0 0 1rem;
+  background: var(--ngb-surface);
+}
+legend {
+  font-weight: 700;
+  padding: 0 0.4rem;
+}
+fieldset label,
+.choice {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-weight: 400;
+  padding: 0.4rem 0;
+}
+input[type="radio"],
+input[type="checkbox"] {
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--ngb-brand);
+  flex: none;
+}
+.error-text {
+  color: var(--ngb-error);
+  font-weight: 600;
+  margin: 0.25rem 0 0;
+}
+.error-summary {
+  border: 3px solid var(--ngb-error);
+  background: var(--ngb-surface);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.375rem;
+}
+.error-summary h2 {
+  margin-top: 0;
+  color: var(--ngb-error);
+}
+.hint {
+  background: var(--ngb-warn-bg);
+  border-left: 6px solid var(--ngb-brand);
+  padding: 0.5rem 0.75rem;
+  margin: 0.75rem 0;
+}
+.panel {
+  background: var(--ngb-surface);
+  border: 2px solid var(--ngb-border);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.notice {
+  border: 2px dashed var(--ngb-brand);
+  background: var(--ngb-surface);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+.notice.ghost {
+  border-style: solid;
+  border-color: var(--ngb-error);
+  background: #fff0f3;
+}
+.feedback-ok {
+  color: var(--ngb-ok);
+  font-weight: 700;
+}
+.feedback-bad {
+  color: var(--ngb-error);
+  font-weight: 700;
+}
+dl.summary {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin: 0;
+}
+dl.summary dt {
+  font-weight: 700;
+}
+dl.summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+progress {
+  width: 100%;
+  height: 1.25rem;
+  accent-color: var(--ngb-brand);
+}
+
+/* Ghost X-ray: plain block in normal flow at page end. Not fixed, so it never covers focus. */
+.xray {
+  background: #1c1530;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+.xray h2 {
+  font-size: 1rem;
+  margin: 0 0 0.25rem;
+}
+.xray p {
+  margin: 0 0 0.5rem;
+  color: #e6e0f5;
+}
+.xray dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.15rem 1rem;
+  margin: 0.5rem 0 0;
+}
+.xray dt {
+  font-weight: 700;
+}
+.xray dd {
+  margin: 0;
+  font-family: ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.xray label {
+  display: inline-flex;
+  font-weight: 400;
+  margin: 0;
+  gap: 0.5rem;
+}
+.xray :focus-visible {
+  outline-color: #ffffff;
+  box-shadow: 0 0 0 6px #ffbf47;
+}
+.xray a {
+  color: #ffd98a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skip-link {
+    transition: top 0.1s;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+dl.summary > div {
+  display: contents;
+}
+.slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+}
+.ghost-doctor {
+  font-weight: 700;
+  color: var(--ngb-error);
+  border: 2px solid var(--ngb-error);
+  border-radius: 0.25rem;
+  padding: 0 0.4rem;
+}
+.demo-list li {
+  margin-bottom: 0.75rem;
+}
+output.feedback {
+  display: block;
+  margin: 0.75rem 0;
+}
+output.feedback:empty {
+  margin: 0;
+}

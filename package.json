@@ -3,9 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "ghost-report": "node scripts/ghost-report.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "fast-check": "^4.11.0"
   }
 }

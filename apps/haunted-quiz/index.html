@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haunted Quiz - No Ghost Buttons</title>
+<link rel="stylesheet" href="../../template/template.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <p class="brand">No Ghost Buttons</p>
+  <nav aria-label="Demo navigation">
+    <ul>
+      <li><a href="../../index.html">Back to portal</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <h1>Haunted Quiz</h1>
+  <p class="notice">A short Halloween quiz. Pick an answer, check it, and move on. Hints are optional and never change your score. Nothing is saved.</p>
+
+  <div class="panel">
+    <label for="quiz-progress" id="progress-label"></label>
+    <progress id="quiz-progress" max="1" value="0"></progress>
+  </div>
+
+  <section id="view-question">
+    <h2 id="question-title" tabindex="-1"></h2>
+    <form id="question-form" novalidate>
+      <fieldset id="choices"></fieldset>
+      <p id="choice-error" class="error-text" hidden></p>
+      <p><button type="button" class="secondary" id="hint-button" aria-expanded="false" aria-controls="hint-text">Hint</button></p>
+      <p id="hint-text" class="hint" hidden></p>
+      <div class="actions">
+        <button type="submit" id="action-button">Check answer</button>
+      </div>
+    </form>
+  </section>
+
+  <output id="quiz-status" class="feedback"></output>
+
+  <section id="view-results" hidden>
+    <h2 id="results-title" tabindex="-1">Results</h2>
+    <p id="final-score"></p>
+    <p id="rating"></p>
+    <div class="actions">
+      <button type="button" id="restart-button">Play again</button>
+    </div>
+  </section>
+  <noscript><p class="notice">This demo needs JavaScript.</p></noscript>
+</main>
+<footer data-xray></footer>
+</body>
+</html>

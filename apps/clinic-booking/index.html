@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic Booking - No Ghost Buttons</title>
+<link rel="stylesheet" href="../../template/template.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <p class="brand">No Ghost Buttons</p>
+  <nav aria-label="Demo navigation">
+    <ul>
+      <li><a href="../../index.html">Back to portal</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <h1>Clinic Booking</h1>
+  <p class="notice">Fictional demo clinic. Use made-up details only. Nothing is sent, saved or stored: closing the page forgets everything.</p>
+
+  <fieldset class="panel" id="mode-panel">
+    <legend>Demo mode</legend>
+    <label class="choice" for="ghost-toggle"><input id="ghost-toggle" type="checkbox" aria-describedby="ghost-help"> Enable Ghost Mode</label>
+    <p id="ghost-help">Opt-in. Ghost Mode intentionally breaks the names of the two 09:30 choices to demonstrate the problem.</p>
+    <p id="mode-banner" class="notice">Default mode: fixed accessible design. Each 09:30 choice names both the time and the doctor.</p>
+  </fieldset>
+
+  <section id="view-form">
+    <h2 id="form-title" tabindex="-1">Your details</h2>
+    <div id="error-summary" class="error-summary" hidden>
+      <h2 id="error-summary-title" tabindex="-1"></h2>
+      <ul id="error-list"></ul>
+    </div>
+    <p id="init-note" class="notice">The booking form is unavailable until the page script has loaded. Nothing is sent.</p>
+    <form id="booking-form" novalidate aria-labelledby="form-title">
+      <p>All fields are required.</p>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" type="text" autocomplete="off" required disabled>
+        <p id="name-error" class="error-text" hidden></p>
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="off" spellcheck="false" required disabled>
+        <p id="email-error" class="error-text" hidden></p>
+      </div>
+      <fieldset id="slot-group">
+        <legend>Appointment times at 09:30</legend>
+        <div class="slot">
+          <label><input type="radio" name="slot" form="no-form" id="slot-kim-0930" value="kim-0930" required disabled> <span class="slot-text">09:30 with Dr. Kim</span></label>
+          <span class="ghost-doctor" hidden>Dr. Kim</span>
+        </div>
+        <div class="slot">
+          <label><input type="radio" name="slot" form="no-form" id="slot-park-0930" value="park-0930" required disabled> <span class="slot-text">09:30 with Dr. Park</span></label>
+          <span class="ghost-doctor" hidden>Dr. Park</span>
+        </div>
+        <p id="slot-error" class="error-text" hidden></p>
+      </fieldset>
+      <div class="actions">
+        <button type="submit" id="review-button" disabled>Review booking</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="view-review" hidden>
+    <h2 id="review-title" tabindex="-1">Review your booking</h2>
+    <p>Check the details. You can change any of them before confirming.</p>
+    <dl class="summary">
+      <div><dt>Name</dt><dd id="review-name"></dd><dd><button type="button" class="secondary" id="edit-name">Edit name</button></dd></div>
+      <div><dt>Email</dt><dd id="review-email"></dd><dd><button type="button" class="secondary" id="edit-email">Edit email</button></dd></div>
+      <div><dt>Appointment</dt><dd id="review-slot"></dd><dd><button type="button" class="secondary" id="edit-slot">Edit appointment</button></dd></div>
+    </dl>
+    <div class="actions">
+      <button type="button" id="confirm-button">Confirm booking (demo)</button>
+    </div>
+  </section>
+
+  <section id="view-done" hidden>
+    <h2 id="done-title" tabindex="-1">Booking confirmed (demo only)</h2>
+    <p id="done-text"></p>
+    <p>Nothing was sent or stored. This is a demonstration with no backend.</p>
+    <div class="actions">
+      <button type="button" id="restart-button">Start a new booking</button>
+    </div>
+  </section>
+  <noscript><p class="notice">This demo needs JavaScript. Without it the booking form stays unavailable, so nothing can be entered or sent.</p></noscript>
+</main>
+<footer data-xray></footer>
+</body>
+</html>

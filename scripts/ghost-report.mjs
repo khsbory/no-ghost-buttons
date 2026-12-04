@@ -57,10 +57,13 @@ output = redact(output);
 const passed = Number((output.match(/(\d+) passed/) ?? [])[1] ?? 0);
 const failed = Number((output.match(/(\d+) failed/) ?? [])[1] ?? 0);
 const generatedAt = new Date().toISOString();
+const failedTests = [...output.matchAll(/^\s+x\s+\d+\s+(.+?)(?:\s+\(\d[\d.]*m?s\))?$/gm)].map((m) => m[1].trim());
 const findings =
   code === 0
     ? []
-    : [{ severity: 1, label: 'serious', note: 'Test run failed or was refused; see output.' }];
+    : failedTests.length
+      ? failedTests.map((t) => ({ severity: 1, label: 'serious', note: `Failing test: ${t}` }))
+      : [{ severity: 1, label: 'serious', note: 'Test run failed or was refused; see output.' }];
 
 const header = [
   'GHOST REPORT (generated, transient, report only)',

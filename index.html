@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Ghost Buttons demos - Kiroween 2026 portfolio</title>
+<link rel="stylesheet" href="template/template.css">
+<script type="module" src="template/init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <p class="brand">No Ghost Buttons</p>
+  <nav aria-label="Portfolio navigation">
+    <ul>
+      <li><a href="LICENSE">MIT license</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <h1>No Ghost Buttons demos</h1>
+  <p>Two small, self-contained demos built for Kiroween 2026. Everything runs in your browser from static files. All names, doctors and clinic details are fictional, nothing is sent anywhere, and no real data is used.</p>
+  <ul class="demo-list">
+    <li><a href="apps/clinic-booking/index.html">Open the Clinic Booking demo</a>: book a fictional appointment, with two doctors at the same 09:30 time, error feedback and a review step.</li>
+    <li><a href="apps/haunted-quiz/index.html">Open the Haunted Quiz demo</a>: a short Halloween quiz with hints, answer feedback, progress and a final score.</li>
+    <li><a href="template/index.html">Open the template skeleton</a>: the shared HTML, CSS and JS the demos reuse, including the Ghost X-ray.</li>
+  </ul>
+  <h2>Demo modes</h2>
+  <ul>
+    <li><strong>Default: fixed accessible design.</strong> Every control has a clear, unique accessible name.</li>
+    <li><strong>Ghost Mode (opt-in, Clinic Booking only).</strong> A deliberately broken naming demo that is intentionally demonstrated: the two 09:30 choices lose their doctor in their accessible names. It is not a natural baseline and nothing here claims it was measured. Turn it off to restore the names. Keyboard use is never trapped.</li>
+  </ul>
+  <p>To run locally: <code>npm run serve</code>, then open the address it prints. Opening the files directly from disk is not supported because browsers block JavaScript modules on file addresses.</p>
+</main>
+<footer data-xray></footer>
+</body>
+</html>
